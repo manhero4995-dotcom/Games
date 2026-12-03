@@ -1,0 +1,157 @@
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Smart Educational Robot V1 dossier home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="13" rx="4" stroke="#fff" stroke-width="1.5"/><circle cx="9" cy="11" r="1.4" fill="#f0c978"/><circle cx="15" cy="11" r="1.4" fill="#f0c978"/><path d="M9 15.5h6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M12 3v3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>SER&nbsp;V1 <span style="color:var(--muted);font-weight:500">/ Dossier</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Section navigation">
+      <a href="#overview">Overview</a>
+      <a href="#evidence">Evidence map</a>
+      <a href="#system">System</a>
+      <a href="#games">The eight games</a>
+      <a href="#build">Build</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#references">References</a>
+      <a class="nav-cta" href="#dossier-start">Start reading</a>
+    </nav>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Research &amp; development dossier &middot; version 1.0</div>
+        <h1>A robot that<br><span class="accent">plays with purpose.</span></h1>
+        <p class="hero-dek">Eight child-centred cognitive games, translated from established research tasks into clear play protocols, defensible scores, and a buildable ESP32&nbsp;+&nbsp;tablet platform — without pretending to be a diagnostic test.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#games">Read the eight dossiers <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#build">See the hardware</a>
+        </div>
+        <div class="hero-stats" aria-label="Dossier at a glance">
+          <div><b>8</b><span>game dossiers</span></div>
+          <div><b>7</b><span>parts each</span></div>
+          <div><b>29</b><span>cited works</span></div>
+          <div><b>1</b><span>build architecture</span></div>
+        </div>
+        <div class="notice">
+          <span class="icon" aria-hidden="true">!</span>
+          <div><b>Educational use only.</b> These games are designed for playful practice and research. They do not diagnose ADHD, autism, dyslexia, or any other condition; they do not yield an IQ or “brain age”; and a single session cannot identify a child’s ability. Scores need age-appropriate norms, trained interpretation, and independent validation before any consequential use.</div>
+        </div>
+      </div>
+      <figure class="hero-art" aria-labelledby="hero-art-title">
+        <svg viewBox="0 0 640 545" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">The Smart Educational Robot V1 with its HP Elite x2 tablet</title>
+          <desc id="hero-art-desc">A friendly tabletop robot with a five-by-five LED face, four coloured response buttons, and a USB-C cable to a tablet showing a game menu.</desc>
+          <defs>
+            <linearGradient id="heroBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fdfaf3"/><stop offset="1" stop-color="#e7ddca"/>
+            </linearGradient>
+            <linearGradient id="heroTablet" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#203b42"/><stop offset="1" stop-color="#0d2026"/>
+            </linearGradient>
+            <linearGradient id="heroScreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#eef5ef"/>
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#142a30" flood-opacity=".16"/>
+            </filter>
+            <filter id="ledGlow" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <ellipse cx="330" cy="493" rx="268" ry="27" fill="#142a30" opacity=".08"/>
+          <path d="M50 250C40 130 143 44 294 50c123 5 246 44 292 134 44 86 4 217-102 267-96 45-246 33-336-35C71 359 56 312 50 250Z" fill="#dcebe5" opacity=".7"/>
+          <circle cx="101" cy="107" r="5" fill="#dfa43a" opacity=".75"/>
+          <circle cx="551" cy="110" r="7" fill="#0c6b63" opacity=".22"/>
+          <circle cx="583" cy="304" r="4" fill="#d85f47" opacity=".65"/>
+          <path d="M88 374c18-13 38-13 55 0" stroke="#0c6b63" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>
+          <path d="M523 399c13-9 27-9 40 0" stroke="#d85f47" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>
+
+          <!-- tablet and stand -->
+          <g filter="url(#softShadow)">
+            <path d="M67 368l83 67h150l-78-67Z" fill="#c9bca6"/>
+            <path d="M118 376l42 48h77l-38-48Z" fill="#d9cfbd"/>
+            <rect x="44" y="147" width="278" height="217" rx="21" fill="url(#heroTablet)"/>
+            <rect x="55" y="158" width="256" height="195" rx="13" fill="url(#heroScreen)"/>
+          </g>
+          <g>
+            <rect x="68" y="171" width="230" height="27" rx="8" fill="#fffdf8" stroke="#e3dbcb"/>
+            <circle cx="82" cy="184" r="5" fill="#0c6b63"/>
+            <rect x="94" y="180" width="46" height="4" rx="2" fill="#284046"/>
+            <rect x="94" y="187" width="28" height="3" rx="1.5" fill="#b8c4c0"/>
+            <rect x="248" y="177" width="36" height="15" rx="7" fill="#dcece7"/>
+            <text x="266" y="187.5" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" font-weight="700" fill="#0c6b63">READY</text>
+            <rect x="68" y="210" width="108" height="65" rx="10" fill="#dcece7"/>
+            <g transform="translate(96 229)">
+              <rect x="0" y="0" width="30" height="30" rx="6" fill="#fbf8f1"/>
+              <rect x="6" y="6" width="7" height="7" rx="1.5" fill="#0c6b63"/><rect x="17" y="6" width="7" height="7" rx="1.5" fill="#0c6b63"/>
+              <rect x="6" y="17" width="7" height="7" rx="1.5" fill="#0c6b63"/><rect x="17" y="17" width="7" height="7" rx="1.5" fill="#e4a93c"/>
+            </g>
+            <text x="132" y="241" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#142a30">Pattern</text>
+            <text x="132" y="251" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" fill="#667573">remember</text>
+            <rect x="185" y="210" width="113" height="65" rx="10" fill="#f8e3dc"/>
+            <circle cx="220" cy="234" r="15" fill="#fbf8f1"/>
+            <circle cx="220" cy="234" r="8" fill="#d85f47"/>
+            <path d="M220 219v-5M220 249v5M205 234h-5M235 234h5" stroke="#d85f47" stroke-width="2" stroke-linecap="round"/>
+            <text x="245" y="241" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#142a30">Reaction</text>
+            <text x="245" y="251" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" fill="#667573">tap fast</text>
+            <rect x="68" y="286" width="230" height="20" rx="7" fill="#f3eee4"/>
+            <rect x="72" y="291" width="120" height="10" rx="4" fill="#e4a93c" opacity=".7"/>
+            <circle cx="154" cy="296" r="8" fill="#fffdf8" stroke="#dfa43a" stroke-width="2"/>
+            <path d="M201 296h12m-4-4 4 4-4 4" stroke="#0c6b63" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="223" y="287" width="66" height="18" rx="6" fill="#142a30"/>
+            <text x="256" y="298.5" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" font-weight="700" fill="#fff">NEXT ROUND</text>
+            <rect x="55" y="158" width="256" height="195" rx="13" fill="none" stroke="#142a30" stroke-opacity=".12"/>
+            <rect x="162" y="357" width="30" height="4" rx="2" fill="#667573" opacity=".45"/>
+          </g>
+          <path d="M323 329c47 22 62 45 62 77" stroke="#142a30" stroke-width="3" fill="none" opacity=".3" stroke-dasharray="3 5"/>
+          <circle cx="323" cy="329" r="3.5" fill="#142a30" opacity=".45"/>
+
+          <!-- robot -->
+          <g filter="url(#softShadow)">
+            <path d="M389 183c-3-23 13-38 35-40l116-6c24-1 40 14 42 37l7 82c2 24-13 39-37 41l-112 7c-24 1-39-14-40-38Z" fill="url(#heroBody)" stroke="#bfb29c" stroke-width="1.5"/>
+            <rect x="407" y="177" width="137" height="102" rx="20" fill="#142a30" stroke="#0b1b20" stroke-width="3"/>
+            <g filter="url(#ledGlow)">
+              <circle cx="427" cy="198" r="5" fill="#61d4c1"/><circle cx="446" cy="197" r="5" fill="#61d4c1" opacity=".25"/><circle cx="465" cy="196" r="5" fill="#61d4c1"/><circle cx="484" cy="195" r="5" fill="#61d4c1" opacity=".25"/><circle cx="503" cy="194" r="5" fill="#61d4c1"/>
+              <circle cx="428" cy="217" r="5" fill="#61d4c1" opacity=".25"/><circle cx="447" cy="216" r="5" fill="#61d4c1"/><circle cx="466" cy="215" r="5" fill="#f0c978"/><circle cx="485" cy="214" r="5" fill="#61d4c1"/><circle cx="504" cy="213" r="5" fill="#61d4c1" opacity=".25"/>
+              <circle cx="429" cy="236" r="5" fill="#61d4c1"/><circle cx="448" cy="235" r="5" fill="#61d4c1"/><circle cx="467" cy="234" r="5" fill="#f0c978"/><circle cx="486" cy="233" r="5" fill="#f0c978"/><circle cx="505" cy="232" r="5" fill="#61d4c1"/>
+              <circle cx="430" cy="255" r="5" fill="#61d4c1" opacity=".25"/><circle cx="449" cy="254" r="5" fill="#61d4c1"/><circle cx="468" cy="253" r="5" fill="#61d4c1"/><circle cx="487" cy="252" r="5" fill="#61d4c1"/><circle cx="506" cy="251" r="5" fill="#61d4c1" opacity=".25"/>
+              <circle cx="431" cy="274" r="5" fill="#61d4c1" opacity=".2"/><circle cx="450" cy="273" r="5" fill="#61d4c1" opacity=".3"/><circle cx="469" cy="272" r="5" fill="#61d4c1" opacity=".2"/><circle cx="488" cy="271" r="5" fill="#61d4c1" opacity=".3"/><circle cx="507" cy="270" r="5" fill="#61d4c1" opacity=".2"/>
+            </g>
+            <path d="M488 156c0-12 9-21 20-21s20 9 20 21" stroke="#142a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="508" cy="151" r="6" fill="#dfa43a"/>
+            <circle cx="508" cy="151" r="2" fill="#fff8e4"/>
+            <path d="M383 301c-15 4-30 13-39 28" stroke="#bfb29c" stroke-width="12" stroke-linecap="round"/>
+            <path d="M583 305c15 5 27 16 33 32" stroke="#bfb29c" stroke-width="12" stroke-linecap="round"/>
+            <path d="M392 348c0 20 17 35 37 35h125c21 0 37-16 37-36v-12H392Z" fill="#e9dfce" stroke="#bfb29c" stroke-width="1.5"/>
+            <rect x="438" y="351" width="96" height="26" rx="13" fill="#d9ccb7"/>
+            <circle cx="422" cy="405" r="17" fill="#cbbda7"/><circle cx="422" cy="405" r="7" fill="#dfa43a"/>
+            <circle cx="538" cy="405" r="17" fill="#cbbda7"/><circle cx="538" cy="405" r="7" fill="#d85f47"/>
+            <circle cx="446" cy="407" r="17" fill="#cbbda7"/><circle cx="446" cy="407" r="7" fill="#3f6f9d"/>
+            <circle cx="514" cy="407" r="17" fill="#cbbda7"/><circle cx="514" cy="407" r="7" fill="#527a54"/>
+            <path d="M395 374c-10 7-17 13-25 16m213-16c10 7 17 13 25 16" stroke="#c4b7a1" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(468 84)">
+            <rect x="0" y="0" width="98" height="37" rx="12" fill="#fffdf8" stroke="#d8d0c0"/>
+            <path d="M17 36l-3 11 14-10Z" fill="#fffdf8" stroke="#d8d0c0"/>
+            <circle cx="14" cy="18" r="3" fill="#0c6b63"/><circle cx="23" cy="18" r="3" fill="#0c6b63"/><circle cx="32" cy="18" r="3" fill="#0c6b63"/>
+            <text x="48" y="15" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#142a30">READY TO</text>
+            <text x="48" y="26" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#142a30">PLAY!</text>
+          </g>
+          <g>
+            <rect x="337" y="438" width="112" height="25" rx="12" fill="#142a30"/>
+            <circle cx="352" cy="450" r="4" fill="#61d4c1"/>
+            <text x="362" y="454" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7.2" font-weight="700" fill="#fff">ESP32-S3 · USB</text>
+            <rect x="73" y="377" width="104" height="25" rx="12" fill="#fffdf8" stroke="#d8d0c0"/>
+            <text x="125" y="393" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7.2" font-weight="700" fill="#142a30">HP ELITE x2</text>
+          </g>
+        </svg>
+        <figcaption class="hero-caption"><span><b>Figure 0.</b> The physical design language</span><span>tablet + robot + low-voltage manipulatives</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>

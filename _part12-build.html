@@ -1,0 +1,147 @@
+<section class="section" id="build">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">05 / Build &amp; hardware</p>
+        <h2>Make the body honest. <span class="thin">Then make it quiet.</span></h2>
+        <p class="section-intro">The prototype is deliberately modest: one ESP32-S3, one tablet, four buttons, nine touch pads, a 5 × 5 light face, a speaker, a haptic motor, and a copper-tape maze. The build rules are: low voltage only, no loose conductive edges, no cloud in the timing path, and every input timestamped on the robot.</p>
+      </div>
+      <div class="side-note"><b>Prototype rule</b>If a part can fail in a way that changes a score, the firmware must detect it and mark the trial invalid. Silent failure is worse than a visible pause.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Bill of materials</p>
+        <div class="table-wrap">
+          <table class="compact bom">
+            <thead><tr><th>Part</th><th>Qty</th><th>Role</th><th>Prototype note</th></tr></thead>
+            <tbody>
+              <tr><td>ESP32-S3-DevKitC-1 N8R8</td><td>1</td><td>Real-time controller</td><td>~$12</td></tr>
+              <tr><td>5 × 5 WS2812B matrix + opal diffuser</td><td>1</td><td>Robot face</td><td>~$15</td></tr>
+              <tr><td>30 mm arcade buttons</td><td>4</td><td>Response keys</td><td>~$12 total</td></tr>
+              <tr><td>MPR121 breakout + copper pads</td><td>1 + 9</td><td>Touch tray</td><td>~$8</td></tr>
+              <tr><td>MAX98357A I²S amp + 3 W 4 Ω speaker</td><td>1</td><td>Voice / ticks</td><td>~$10</td></tr>
+              <tr><td>Haptic motor + MOSFET driver</td><td>1</td><td>Goal / ready pulse</td><td>~$4</td></tr>
+              <tr><td>Copper tape, plywood, magnetic sheet</td><td>1 set</td><td>Maze overlays</td><td>~$20</td></tr>
+              <tr><td>USB-C cable + 5 V 3 A supply</td><td>1</td><td>Power + data</td><td>~$15</td></tr>
+              <tr><td>Resistors, capacitors, wire, connectors</td><td>1 set</td><td>Protection / wiring</td><td>~$15</td></tr>
+              <tr><td>HP Elite x2</td><td>1</td><td>Host / display</td><td>existing device</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Prototype estimate in USD, excluding labour, tools, and the tablet. The total is roughly $100–$120. Prices are not quotes.</p>
+      </div>
+
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Pin map</p>
+        <div class="table-wrap">
+          <table class="compact pinout">
+            <thead><tr><th>Function</th><th>ESP32-S3</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>LED face DIN</td><td>GPIO 4</td><td>330 Ω series; 74AHCT125 level shifter recommended; 1000 µF bulk cap</td></tr>
+              <tr><td>Buttons 1–4</td><td>GPIO 11–14</td><td>Active-low; 10 kΩ pull-up; 100 nF; 20 ms debounce</td></tr>
+              <tr><td>Touch SDA / SCL</td><td>GPIO 8 / 9</td><td>MPR121 at 3.3 V; 4.7 kΩ pull-ups if not on breakout</td></tr>
+              <tr><td>Touch IRQ</td><td>GPIO 10</td><td>Active-low interrupt; optional polling fallback</td></tr>
+              <tr><td>I²S BCLK / LRC / DIN</td><td>GPIO 15 / 16 / 17</td><td>MAX98357A; 5 V amp supply; shared ground</td></tr>
+              <tr><td>Haptic</td><td>GPIO 18</td><td>Logic-level MOSFET; flyback diode; PWM</td></tr>
+              <tr><td>Maze wall / start / goal</td><td>GPIO 5 / 6 / 7</td><td>3.3 V through 1 MΩ; grounded stylus; 100 nF; 30 ms debounce</td></tr>
+              <tr><td>USB CDC</td><td>native USB-C</td><td>115200 8N1; JSON Lines; no Wi-Fi dependency</td></tr>
+              <tr><td>Reserved</td><td>0, 3, 45, 46</td><td>Strapping pins; do not repurpose without checking the board schematic</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Pin choices follow the ESP32-S3 DevKitC-1 header; verify against the exact board revision before soldering. GPIO 19/20 are the native USB pins.</p>
+      </div>
+    </div>
+
+    <div class="build-grid">
+      <article class="card">
+        <div class="card-icon">HEAD</div>
+        <h3>Face &amp; diffuser</h3>
+        <p>A 5 × 5 WS2812B grid behind 3 mm opal acrylic. A black gasket stops light bleed between pixels. Brightness is capped in firmware; the face never flashes faster than 3 Hz. The matrix is recessed so the child sees a face, not 25 bare LEDs.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">DECK</div>
+        <h3>Button deck</h3>
+        <p>Four 30 mm arcade buttons in a shallow arc, 20 mm apart, with captive caps. Green is button 1 (GPIO 11); the other caps are coral, sun, and blue. Games that need only two responses use buttons 1 and 2; games that need four use 1–4.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">TRAY</div>
+        <h3>Touch tray</h3>
+        <p>Nine MPR121 pads in an <em>irregular constellation</em>, not a 3 × 3 grid. Each pad is a 25–30 mm frosted cap over a copper electrode; the cable is keyed and strain-relieved. The firmware maps channel numbers to fixed physical positions.</p>
+      </article>
+    </div>
+
+    <div class="callout warn" style="margin-top:16px">
+      <h4>One diagram, two layouts</h4>
+      <p>Figure 1 shows the nine capacitive pads as a 3 × 3 block because that is the clearest way to draw nine channels. Game 03 uses an irregular nine-pad constellation tray. The 3 × 3 in the architecture diagram is a <strong>wiring schematic</strong>, not the physical Corsi layout. The physical layout is fixed across sessions and recorded in the build log; changing it changes the task.</p>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Assembly sequence</p>
+        <ol class="steps">
+          <li><span class="step-label">Bench</span><p>Test the ESP32, LED matrix, four buttons, MPR121, audio, haptic, and all three maze channels on a breadboard before enclosure work.</p></li>
+          <li><span class="step-label">Base</span><p>Cut the plywood base, round all edges, drill cable passes, and dry-fit the maze overlay and stylus holster.</p></li>
+          <li><span class="step-label">Head</span><p>Mount the LED matrix, diffuser, gasket, and cable relief. Check for light leaks and hot spots at full white.</p></li>
+          <li><span class="step-label">Deck</span><p>Mount the four buttons, label them 1–4, and verify that each cap is captive and cannot rotate.</p></li>
+          <li><span class="step-label">Tray</span><p>Mount the nine pads in the fixed constellation, connect the keyed cable, and calibrate thresholds with a child-sized finger.</p></li>
+          <li><span class="step-label">Maze</span><p>Lay copper tape with rounded ends, solder the three sense lines, and verify 1 MΩ current limiting and stylus continuity.</p></li>
+          <li><span class="step-label">Close</span><p>Fit the service hatch, strain-relieve every cable, and run the self-test before the first session.</p></li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Firmware &amp; host split</p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>Layer</th><th>Owns</th><th>Never owns</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ESP32 firmware</strong></td><td>1–2 ms input scan, LED timing, audio/haptic output, event timestamps, safe state</td><td>Session logic, scoring, child names, item content</td></tr>
+              <tr><td><strong>Host app</strong></td><td>Instructions, item rendering, adaptive rules, scoring, local storage, export</td><td>Stimulus-to-response timing, button debounce, safety cut-off</td></tr>
+              <tr><td><strong>USB link</strong></td><td>Small JSONL commands/events, sequence numbers, ACK/retry, heartbeat</td><td>Video, cloud sync, timing-critical Wi-Fi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula" style="margin-top:12px"><span class="c">// every event carries a monotonic robot timestamp</span>
+{"v":1,"seq":1042,"evt":"button.down","button":1,"t_us":88421003}
+{"v":1,"seq":1043,"evt":"touch.down","pad":7,"t_us":88423771}
+{"v":1,"seq":1044,"evt":"maze.wall","episode":2,"t_us":88429015}
+<span class="c">// host ACKs; robot retries twice, then declares a link fault</span></div>
+        <p class="small" style="margin-top:10px"><strong>Watchdog:</strong> if the host heartbeat stops for 3 s, the robot dims the face, mutes audio, releases outputs, and shows a neutral “pause” pattern. It never keeps running a scored block alone.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Calibration &amp; QA checklist</p>
+        <ul class="checklist">
+          <li><b>LED face:</b> all 25 pixels, consistent white point, no flicker, brightness cap saved.</li>
+          <li><b>Buttons:</b> all four register, debounce cleanly, 300 ms lockout works, caps captive.</li>
+          <li><b>Touch tray:</b> all nine pads, no ghost touches, thresholds stable after cleaning.</li>
+          <li><b>Audio:</b> maximum SPL measured at 0.5 m, limiter active, no pop on power-up.</li>
+          <li><b>Haptic:</b> single pulse, no rattle, disabled during attention games.</li>
+          <li><b>Maze:</b> wall/start/goal channels, 1 MΩ series verified, stylus continuity, no exposed copper edges.</li>
+          <li><b>Link:</b> JSONL parse, reconnect after unplug, heartbeat timeout, no lost events in a 10-minute soak.</li>
+          <li class="warn"><b>Stop:</b> any intermittent channel or unexplained reboot blocks the session until repaired.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Safety &amp; compliance notes</p>
+        <ul class="small">
+          <li>5 V USB-C input with a resettable 1 A polyfuse; 3.3 V logic; no mains inside the enclosure.</li>
+          <li>Maze contacts are current-limited to a few microamps through 1 MΩ; the stylus is grounded; the surface is never connected to a shock circuit.</li>
+          <li>No unprotected lithium cell in V1. If a battery is added later, use a protected cell, charge controller, thermal cutoff, and a separate safety review.</li>
+          <li>Rounded edges, captive caps, strain-relieved cables, and a service hatch that requires a tool.</li>
+          <li>Acoustic cap and LED brightness cap are firmware constants, not adult preferences.</li>
+          <li>Cleanable, non-toxic surfaces; no small removable parts; no loose copper tape.</li>
+          <li>Local data only: pseudonymous IDs, no camera, no microphone, no cloud account. Export and deletion are adult actions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout teal mt-3">
+      <h4>Build order that avoids false confidence</h4>
+      <p>Do not pilot a game until the input channel, the feedback channel, and the data path have each passed a fault test. A beautiful prototype with a sticky button produces beautiful, wrong data. The first pilot session should be run with adults playing the child role, then with one child and a parent, then with the full age bands.</p>
+    </div>
+  </div>
+</section>

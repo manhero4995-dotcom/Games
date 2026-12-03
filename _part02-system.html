@@ -1,0 +1,305 @@
+<section class="section" id="system">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">03 / System architecture</p>
+        <h2>A tablet for the task. <span class="thin">A robot for the moment.</span></h2>
+        <p class="section-intro">Children notice latency, ambiguous feedback, and buttons that do not respond. The architecture therefore splits responsibilities by time scale: the tablet owns rich rendering and session logic; the ESP32 owns deterministic lights, sound, input scanning, and microsecond timestamps. The USB-C link carries small JSON messages, not a video stream.</p>
+      </div>
+      <div class="side-note"><b>Design rule</b>If a delay can change a score, it must be generated and timed on the robot — not in a browser tab, an animation frame, or a cloud round-trip.</div>
+    </div>
+
+    <figure class="arch-frame" aria-labelledby="arch-title">
+      <svg viewBox="0 0 1120 650" role="img" aria-labelledby="arch-title arch-desc">
+        <title id="arch-title">System architecture of the Smart Educational Robot V1</title>
+        <desc id="arch-desc">An HP Elite x2 tablet connects over USB-C serial JSON to an ESP32-S3. The ESP32 drives a 5 by 5 LED matrix, four arcade buttons, nine capacitive touch pads, a speaker, a haptic motor, and a low-voltage copper-tape maze. An optional Wi-Fi dashboard is separate from the timing path.</desc>
+        <defs>
+          <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0c6b63"/></marker>
+          <marker id="arrowSun" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#dfa43a"/></marker>
+          <marker id="arrowMuted" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#91a19c"/></marker>
+          <linearGradient id="tabletBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#203b42"/><stop offset="1" stop-color="#0c1c21"/></linearGradient>
+          <linearGradient id="espBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c6b63"/><stop offset="1" stop-color="#074b46"/></linearGradient>
+        </defs>
+        <rect width="1120" height="650" rx="20" fill="#fbf8f1"/>
+
+        <!-- tablet -->
+        <g>
+          <rect x="40" y="66" width="300" height="426" rx="22" fill="url(#tabletBg)"/>
+          <rect x="53" y="79" width="274" height="400" rx="13" fill="#f7f3e9" stroke="#d8d0c0"/>
+          <rect x="53" y="79" width="274" height="34" rx="13" fill="#fffdf8"/>
+          <rect x="53" y="104" width="274" height="9" fill="#fffdf8"/>
+          <circle cx="69" cy="96" r="5" fill="#0c6b63"/>
+          <text x="82" y="100" font-family="Avenir Next,Segoe UI,sans-serif" font-size="8.5" font-weight="800" fill="#142a30">SER SESSION / ADA-07</text>
+          <rect x="278" y="89" width="35" height="14" rx="7" fill="#dcece7"/>
+          <text x="295.5" y="99" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" font-weight="800" fill="#0c6b63">LOCAL</text>
+
+          <rect x="67" y="126" width="246" height="94" rx="10" fill="#dcece7"/>
+          <text x="79" y="145" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="800" fill="#0c6b63">TODAY’S PLAY</text>
+          <text x="79" y="161" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="17" fill="#142a30">Pattern Lanterns</text>
+          <text x="79" y="176" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" fill="#526561">Round 2 of 4 · practice first</text>
+          <rect x="79" y="188" width="148" height="7" rx="3.5" fill="#fffdf8"/>
+          <rect x="79" y="188" width="86" height="7" rx="3.5" fill="#0c6b63"/>
+          <rect x="235" y="184" width="65" height="18" rx="6" fill="#0c6b63"/>
+          <text x="267.5" y="196" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.3" font-weight="800" fill="#fff">BEGIN</text>
+
+          <rect x="67" y="231" width="116" height="91" rx="10" fill="#fffdf8" stroke="#e4dccd"/>
+          <text x="79" y="248" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="800" fill="#667573">GAME 01</text>
+          <g transform="translate(105 260)">
+            <rect width="38" height="38" rx="7" fill="#fbf8f1" stroke="#d8d0c0"/>
+            <rect x="7" y="7" width="8" height="8" rx="1.5" fill="#0c6b63"/><rect x="22" y="7" width="8" height="8" rx="1.5" fill="#0c6b63"/>
+            <rect x="7" y="22" width="8" height="8" rx="1.5" fill="#dfa43a"/><rect x="22" y="22" width="8" height="8" rx="1.5" fill="#0c6b63"/>
+          </g>
+          <text x="79" y="313" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" fill="#667573">visual span</text>
+
+          <rect x="191" y="231" width="122" height="91" rx="10" fill="#fffdf8" stroke="#e4dccd"/>
+          <text x="203" y="248" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="800" fill="#667573">GAME 02</text>
+          <circle cx="252" cy="278" r="17" fill="#f8e3dc"/>
+          <circle cx="252" cy="278" r="9" fill="#d85f47"/>
+          <text x="203" y="313" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" fill="#667573">reaction time</text>
+
+          <rect x="67" y="333" width="246" height="58" rx="10" fill="#f3eee4" stroke="#e4dccd"/>
+          <text x="79" y="350" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="800" fill="#667573">SESSION FLOW</text>
+          <circle cx="84" cy="368" r="5" fill="#0c6b63"/><text x="95" y="371" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" fill="#294247">practice → scored block</text>
+          <circle cx="199" cy="368" r="5" fill="#dfa43a"/><text x="210" y="371" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" fill="#294247">break</text>
+          <text x="79" y="383" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" fill="#7c8a86">no cloud · no notifications · local clock</text>
+
+          <rect x="67" y="402" width="246" height="58" rx="10" fill="#142a30"/>
+          <text x="79" y="418" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.8" fill="#9db4ae">SESSION MANAGER</text>
+          <text x="79" y="430" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7.2" font-weight="700" fill="#fff">randomise · adapt · score · export</text>
+          <text x="79" y="443" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.1" fill="#c4d5d0">SQLite / IndexedDB · CSV</text>
+          <text x="79" y="454" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" fill="#8ca8a1">no diagnosis, no auto-referral</text>
+          <text x="190" y="484" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="9" font-weight="800" fill="#f7f3e9">HP ELITE x2</text>
+          <text x="190" y="496" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" fill="#9fb3ad">Windows 11 · kiosk browser / WebView2</text>
+        </g>
+
+        <!-- tablet-to-esp arrows -->
+        <path d="M342 220H388" stroke="#dfa43a" stroke-width="2.4" marker-end="url(#arrowSun)"/>
+        <path d="M388 264H342" stroke="#0c6b63" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+        <text x="365" y="211" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.6" font-weight="800" fill="#8a6012">COMMANDS</text>
+        <text x="365" y="283" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.6" font-weight="800" fill="#0c6b63">EVENTS</text>
+        <text x="365" y="244" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" fill="#667573">USB-C</text>
+        <text x="365" y="254" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" fill="#667573">CDC / JSONL</text>
+
+        <!-- esp32 -->
+        <g>
+          <rect x="397" y="95" width="286" height="380" rx="22" fill="url(#espBg)"/>
+          <rect x="412" y="110" width="256" height="350" rx="13" fill="none" stroke="rgba(255,255,255,.18)"/>
+          <text x="430" y="136" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" font-weight="800" letter-spacing="1.5" fill="#9fd8cb">REAL-TIME CONTROLLER</text>
+          <text x="430" y="160" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="24" fill="#fff">ESP32-S3</text>
+          <text x="430" y="176" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7.2" fill="#b8ddd4">N8R8 · native USB · 2.4 GHz</text>
+
+          <rect x="430" y="194" width="104" height="55" rx="8" fill="rgba(255,255,255,.1)"/>
+          <text x="441" y="210" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" font-weight="800" fill="#9fd8cb">SCAN</text>
+          <text x="441" y="225" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="16" fill="#fff">&lt; 2 ms</text>
+          <text x="441" y="239" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.8" fill="#b8ddd4">buttons · pads · maze</text>
+
+          <rect x="544" y="194" width="103" height="55" rx="8" fill="rgba(255,255,255,.1)"/>
+          <text x="555" y="210" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" font-weight="800" fill="#9fd8cb">CLOCK</text>
+          <text x="555" y="225" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="16" fill="#fff">1 MHz</text>
+          <text x="555" y="239" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.8" fill="#b8ddd4">monotonic</text>
+
+          <rect x="430" y="260" width="217" height="100" rx="8" fill="rgba(0,0,0,.12)"/>
+          <text x="441" y="276" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" font-weight="800" fill="#9fd8cb">OUTPUT BUS</text>
+          <g transform="translate(442 287)">
+            <g fill="#61d4c1">
+              <circle cx="0" cy="0" r="4"/><circle cx="17" cy="0" r="4"/><circle cx="34" cy="0" r="4"/><circle cx="51" cy="0" r="4"/><circle cx="68" cy="0" r="4"/>
+              <circle cx="0" cy="17" r="4"/><circle cx="17" cy="17" r="4"/><circle cx="34" cy="17" r="4"/><circle cx="51" cy="17" r="4"/><circle cx="68" cy="17" r="4"/>
+              <circle cx="0" cy="34" r="4"/><circle cx="17" cy="34" r="4"/><circle cx="34" cy="34" r="4" fill="#f0c978"/><circle cx="51" cy="34" r="4" fill="#f0c978"/><circle cx="68" cy="34" r="4"/><circle cx="0" cy="51" r="4"/><circle cx="17" cy="51" r="4"/><circle cx="34" cy="51" r="4"/><circle cx="51" cy="51" r="4"/><circle cx="68" cy="51" r="4"/>
+            </g>
+            <text x="86" y="15" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="700" fill="#e5f2ed">5 × 5 LED</text>
+            <text x="86" y="26" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.5" fill="#b8ddd4">WS2812B</text>
+            <text x="86" y="43" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="700" fill="#e5f2ed">I2S audio</text>
+            <text x="86" y="54" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.5" fill="#b8ddd4">MAX98357A</text>
+            <text x="86" y="71" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="700" fill="#e5f2ed">haptic</text>
+          </g>
+          <rect x="430" y="374" width="217" height="42" rx="8" fill="rgba(255,255,255,.1)"/>
+          <text x="441" y="390" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" font-weight="800" fill="#9fd8cb">SAFE STATE ON DISCONNECT</text>
+          <text x="441" y="404" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.1" fill="#e5f2ed">dim LEDs · mute audio · release actuators</text>
+          <text x="540" y="447" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.4" fill="#b8ddd4">5 V / 3 A USB-C · PTC fuse · no mains in enclosure</text>
+        </g>
+
+        <!-- peripheral column -->
+        <g>
+          <rect x="727" y="66" width="353" height="112" rx="16" fill="#fffdf8" stroke="#d8d0c0"/>
+          <text x="742" y="84" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" font-weight="800" letter-spacing="1" fill="#0c6b63">VISUAL OUTPUT</text>
+          <g transform="translate(744 95)">
+            <rect width="60" height="60" rx="8" fill="#142a30"/>
+            <g fill="#61d4c1"><circle cx="12" cy="12" r="3.4"/><circle cx="24" cy="12" r="3.4"/><circle cx="36" cy="12" r="3.4"/><circle cx="48" cy="12" r="3.4"/><circle cx="12" cy="24" r="3.4"/><circle cx="24" cy="24" r="3.4"/><circle cx="36" cy="24" r="3.4" fill="#f0c978"/><circle cx="48" cy="24" r="3.4"/><circle cx="12" cy="36" r="3.4"/><circle cx="24" cy="36" r="3.4" fill="#f0c978"/><circle cx="36" cy="36" r="3.4" fill="#f0c978"/><circle cx="48" cy="36" r="3.4"/><circle cx="12" cy="48" r="3.4"/><circle cx="24" cy="48" r="3.4"/><circle cx="36" cy="48" r="3.4"/><circle cx="48" cy="48" r="3.4"/></g>
+          </g>
+          <text x="820" y="111" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="15" fill="#142a30">5 × 5 LED face</text>
+          <text x="820" y="126" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">25 addressable pixels behind a diffuser.</text>
+          <text x="820" y="138" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">Used for cues, countdowns, and gentle feedback.</text>
+          <text x="820" y="154" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#8a6012">≤ 3 Hz flash · brightness cap · no red/blue strobing</text>
+
+          <rect x="727" y="190" width="353" height="122" rx="16" fill="#fffdf8" stroke="#d8d0c0"/>
+          <text x="742" y="208" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" font-weight="800" letter-spacing="1" fill="#0c6b63">INPUT SURFACE</text>
+          <g transform="translate(744 220)">
+            <g>
+              <circle cx="0" cy="0" r="13" fill="#e4a93c"/><text x="0" y="3.5" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="800" fill="#fff">1</text>
+              <circle cx="31" cy="0" r="13" fill="#d85f47"/><text x="31" y="3.5" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="800" fill="#fff">2</text>
+              <circle cx="62" cy="0" r="13" fill="#3f6f9d"/><text x="62" y="3.5" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="800" fill="#fff">3</text>
+              <circle cx="93" cy="0" r="13" fill="#527a54"/><text x="93" y="3.5" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="800" fill="#fff">4</text>
+            </g>
+            <g fill="#dcece7" stroke="#b9d7cf">
+              <circle cx="0" cy="34" r="8"/><circle cx="23" cy="34" r="8"/><circle cx="46" cy="34" r="8"/><circle cx="69" cy="34" r="8"/><circle cx="92" cy="34" r="8"/>
+            </g>
+            <g fill="#dcece7" stroke="#b9d7cf"><circle cx="11.5" cy="54" r="8"/><circle cx="34.5" cy="54" r="8"/><circle cx="57.5" cy="54" r="8"/><circle cx="80.5" cy="54" r="8"/></g>
+          </g>
+          <text x="865" y="229" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="15" fill="#142a30">Four buttons + 9 touch pads</text>
+          <text x="865" y="244" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">Arcade buttons: colour, large targets, audible click.</text>
+          <text x="865" y="256" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">Capacitive pads: 3 × 3 arrangement for sequences.</text>
+          <text x="865" y="270" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#667573">MPR121 over I²C · debounce in firmware</text>
+          <text x="865" y="287" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#667573">Active-low buttons · 100 nF hardware filter</text>
+
+          <rect x="727" y="326" width="353" height="82" rx="16" fill="#fffdf8" stroke="#d8d0c0"/>
+          <text x="742" y="344" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" font-weight="800" letter-spacing="1" fill="#0c6b63">AUDIO + HAPTIC</text>
+          <g transform="translate(744 354)">
+            <path d="M0 9h6l8-7v24l-8-7H0Z" fill="#142a30"/><path d="M20 6c4 4 4 14 0 18M26 2c8 8 8 22 0 30" stroke="#0c6b63" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <rect x="44" y="8" width="13" height="18" rx="4" fill="#dfa43a"/><path d="M50.5 4v4M50.5 26v4" stroke="#dfa43a" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <text x="865" y="355" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="14" fill="#142a30">Speaker + vibration</text>
+          <text x="865" y="370" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">MAX98357A I²S amp · 3 W 4 Ω</text>
+          <text x="865" y="382" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">Haptic via MOSFET; volume capped</text>
+          <text x="865" y="397" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#667573">No sudden loud transients; fade in/out</text>
+
+          <rect x="727" y="422" width="353" height="96" rx="16" fill="#fffdf8" stroke="#d8d0c0"/>
+          <text x="742" y="440" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" font-weight="800" letter-spacing="1" fill="#0c6b63">PHYSICAL MAZE DECK (OPTIONAL)</text>
+          <g transform="translate(744 451)">
+            <rect width="75" height="52" rx="6" fill="#f3eee4" stroke="#cdbfa8"/>
+            <path d="M7 9h49v8H25v9h31v8H16v9h52" stroke="#bf7a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="7" cy="9" r="3" fill="#0c6b63"/><circle cx="68" cy="43" r="3" fill="#d85f47"/>
+            <path d="M60 10l8 2-5 7Z" fill="#142a30"/>
+          </g>
+          <text x="838" y="455" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="14" fill="#142a30">Copper-tape maze</text>
+          <text x="838" y="470" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">3.3 V contact sensing only — not a shock.</text>
+          <text x="838" y="482" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.7" fill="#667573">Grounded stylus, wall contact, start/finish pads.</text>
+          <text x="838" y="494" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#8a6012">Current-limited; adult supervision; smooth edges.</text>
+
+          <rect x="727" y="538" width="353" height="64" rx="14" fill="#142a30"/>
+          <text x="742" y="555" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="800" letter-spacing="1" fill="#9fd8cb">OPTIONAL, NEVER TIMING-CRITICAL</text>
+          <text x="742" y="572" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="14" fill="#fff">Wi-Fi / teacher dashboard</text>
+          <text x="742" y="588" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#b8ddd4">Read-only summaries after the session; no cloud by default.</text>
+        </g>
+
+        <path d="M683 242H727" stroke="#91a19c" stroke-width="1.8" marker-end="url(#arrowMuted)" stroke-dasharray="4 4"/>
+        <path d="M683 300H727" stroke="#91a19c" stroke-width="1.8" marker-end="url(#arrowMuted)" stroke-dasharray="4 4"/>
+        <path d="M683 372H727" stroke="#91a19c" stroke-width="1.8" marker-end="url(#arrowMuted)" stroke-dasharray="4 4"/>
+        <path d="M683 448H727" stroke="#91a19c" stroke-width="1.8" marker-end="url(#arrowMuted)" stroke-dasharray="4 4"/>
+        <text x="705" y="234" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.5" fill="#667573">GPIO</text>
+        <text x="705" y="292" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.5" fill="#667573">I²C</text>
+        <text x="705" y="364" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.5" fill="#667573">I²S</text>
+        <text x="705" y="440" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.5" fill="#667573">GPIO</text>
+
+        <rect x="397" y="515" width="286" height="88" rx="12" fill="#f3eee4" stroke="#d8d0c0"/>
+        <text x="412" y="534" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6" font-weight="800" letter-spacing="1" fill="#0c6b63">LINK CONTRACT</text>
+        <text x="412" y="550" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.6" fill="#294247">USB CDC · JSON Lines · 115200 8N1</text>
+        <text x="412" y="564" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.6" fill="#294247">ACK / retry · seq numbers · safe timeout</text>
+        <text x="412" y="578" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.6" fill="#294247">event timestamps from the robot clock</text>
+        <text x="412" y="592" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.2" fill="#8a6012">No video over serial. No timing over Wi-Fi.</text>
+
+        <circle cx="190" cy="540" r="30" fill="#dcece7" stroke="#b9d7cf"/>
+        <text x="190" y="536" text-anchor="middle" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="20" fill="#0c6b63">1</text>
+        <text x="190" y="550" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" font-weight="700" fill="#0c6b63">ROBOT</text>
+        <text x="190" y="559" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="5.6" fill="#0c6b63">= one system</text>
+        <text x="190" y="594" text-anchor="middle" font-family="Avenir Next,Segoe UI,sans-serif" font-size="6.5" fill="#667573">separate enclosure, single cable</text>
+      </svg>
+      <div class="arch-caption"><span><b>Figure 1.</b> Signal and responsibility map</span><span>tablet ↔ USB-C ↔ ESP32 ↔ child-facing surface</span></div>
+    </figure>
+
+    <div class="role-grid">
+      <div class="role">
+        <h4><span class="role-tag">HOST</span> HP Elite x2</h4>
+        <p class="small" style="color:var(--muted);margin:8px 0 0">The cognitive task lives here. It is a 12.3-inch Windows tablet in a fixed stand, running a local kiosk web app or WebView2 shell.</p>
+        <ul>
+          <li>Renders instructions, practice, feedback, and tablet-touch responses.</li>
+          <li>Randomises trial order; applies the pre-registered adaptive rule.</li>
+          <li>Owns session state, scoring, local storage, and CSV/JSON export.</li>
+          <li>Narrates and displays text in the child’s chosen language.</li>
+          <li>Is <em>not</em> trusted for stimulus-to-response timing; the robot timestamps those events.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h4><span class="role-tag">RT</span> ESP32-S3</h4>
+        <p class="small" style="color:var(--muted);margin:8px 0 0">The real-time peripheral. It does one job: make the physical interaction reliable, quiet, and timestamped.</p>
+        <ul>
+          <li>Scans buttons, touch pads, and maze contacts every 1–2 ms.</li>
+          <li>Drives the LED face, speaker, and haptic motor.</li>
+          <li>Stamps stimulus and response events in microseconds.</li>
+          <li>Fails safe: dim lights, mute audio, release outputs, send a fault event.</li>
+          <li>Never stores a child’s name; it only handles session and trial IDs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <p class="kicker">One generic trial, six moments</p>
+      <div class="timeline" aria-label="Trial timeline">
+        <div class="t"><span>T0 · HOST</span><b>Schedule</b><p>Choose trial, load parameters, send <code>arm</code>.</p></div>
+        <div class="t"><span>T1 · ROBOT</span><b>Prepare</b><p>Set LEDs, preload audio, confirm buttons idle.</p></div>
+        <div class="t"><span>T2 · ROBOT</span><b>Cue</b><p>Play ready cue; start foreperiod on robot clock.</p></div>
+        <div class="t"><span>T3 · ROBOT</span><b>Stimulus</b><p>Change LED / send touch-ready event; timestamp <code>t_us</code>.</p></div>
+        <div class="t"><span>T4 · CHILD</span><b>Respond</b><p>Button, pad, stylus, or tablet touch; robot stamps hardware events.</p></div>
+        <div class="t"><span>T5 · HOST</span><b>Score</b><p>Compare, store, adapt, and schedule the next trial.</p></div>
+      </div>
+    </div>
+
+    <div class="split mt-3">
+      <div>
+        <p class="kicker">Link protocol</p>
+        <div class="code-block">
+          <div class="code-label"><span>USB CDC · JSON Lines · schema v1</span><span>illustrative</span></div>
+<pre><span class="c">// host to robot</span>
+{"v":1,"id":104,"cmd":"arm","task":"reaction",
+ "mode":"choice","buttons":["R","B"],"foreperiod_ms":1200}
+
+<span class="c">// robot to host — monotonic microsecond clock</span>
+{"v":1,"seq":881,"evt":"stim.on","t_us":428991002,"trial":104}
+{"v":1,"seq":882,"evt":"button.down","button":"B","t_us":429254771}
+{"v":1,"seq":883,"evt":"trial.end","outcome":"hit"}</pre>
+        </div>
+        <div class="callout mt-2">
+          <p><strong>Why JSON Lines?</strong> It is human-readable in a log, easy to replay, and robust to partial reads. Every command has an <code>id</code>; every event has a monotonic <code>seq</code>. The host retries unacknowledged commands with the same <code>id</code>, so a duplicate cannot double-score a trial. Firmware rejects malformed or out-of-range parameters rather than guessing.</p>
+        </div>
+      </div>
+      <aside class="stack">
+        <div class="card">
+          <h4>Clock and latency budget</h4>
+          <div class="spec-list">
+            <li><b>Robot clock</b><span>1 MHz monotonic counter; wraps handled in firmware.</span></li>
+            <li><b>Sync</b><span>8 × <code>PING/PONG</code> at session start; report median offset and jitter.</span></li>
+            <li><b>Input scan</b><span>1–2 ms; 5 ms debounce; events queued with hardware timestamps.</span></li>
+            <li><b>USB serial</b><span>115200 8N1 default; event latency is not on the critical path.</span></li>
+            <li><b>Display</b><span>Host UI target 60 fps; never used as the primary RT timestamp.</span></li>
+          </div>
+        </div>
+        <div class="card tint">
+          <h4>Failure behaviour</h4>
+          <ul class="small" style="margin:6px 0 0;padding-left:17px">
+            <li>USB unplugged → robot dims, mutes, sends no further cues.</li>
+            <li>Host crash → robot returns to idle after 3 s without heartbeat.</li>
+            <li>Button stuck → event flagged; session pauses with a friendly “Let’s check the robot” screen.</li>
+            <li>Power interruption → host marks the trial incomplete; no score is invented.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="grid-3 mt-2">
+      <div class="card">
+        <div class="card-icon">USB</div>
+        <h3>Wired first</h3>
+        <p>USB-C data is the primary link. It avoids Wi-Fi pairing, channel congestion, and classroom network policy. Wi-Fi is optional and only for after-session summaries, never for trial timing.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">LOC</div>
+        <h3>Local by default</h3>
+        <p>The tablet stores pseudonymous session data locally. No account, cloud, or internet connection is required to play. Export is a deliberate adult action, with a clear data dictionary.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">SAFE</div>
+        <h3>Low voltage, clear boundaries</h3>
+        <p>5 V USB-C power, 3.3 V sensing, current-limited maze contacts, no mains inside the enclosure, and no exposed conductive edges. The maze is a sensing surface — never a shock game.</p>
+      </div>
+    </div>
+  </div>
+</section>

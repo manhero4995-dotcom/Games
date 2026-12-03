@@ -1,0 +1,140 @@
+<section class="section" id="pilot">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">06 / Pilot &amp; evaluation</p>
+        <h2>A pilot is not a launch. <span class="thin">It is a chance to be wrong cheaply.</span></h2>
+        <p class="section-intro">The first questions are not “does it improve cognition?” but “can a child understand it, can an adult run it, does the hardware survive a session, and do the scores behave like measurements?” This plan is deliberately staged so that a failed game is discovered before it reaches a classroom.</p>
+      </div>
+      <div class="side-note"><b>Evaluation rule</b>No game advances on enthusiasm alone. Each gate has a pre-specified number, a named owner, and a written decision: keep, revise, or drop.</div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">P0</div>
+        <h3>Expert review</h3>
+        <p>Two developmental researchers, two educators, one accessibility reviewer, and one parent advisor read every protocol and item. They look for construct drift, ambiguous instructions, cultural assumptions, and safety gaps. Output: a written issue log and a revised build.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">P1</div>
+        <h3>Usability pilot</h3>
+        <p>About 18 children across three age bands (4–5, 6–8, 9–11), two sessions each. Think-aloud, observation, child-friendly ratings, and adult debriefs. No psychometric claims. Output: interface fixes and a frozen protocol for P2.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">P2</div>
+        <h3>Measurement pilot</h3>
+        <p>About 60–90 children, counterbalanced across games, two sessions 7–14 days apart. Item analysis, reliability, floor/ceiling, and preliminary convergent evidence. Output: a technical report and a keep/revise/drop decision per game.</p>
+      </article>
+    </div>
+
+    <div class="table-wrap mt-3">
+      <table class="compact">
+        <thead><tr><th>Evaluation question</th><th>Measure</th><th>Preliminary gate</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Can children understand the rule?</strong></td><td>Practice performance; correct rule statement; observed confusion; adult prompts</td><td>≥ 90% complete practice without more than one re-teach</td></tr>
+          <tr><td><strong>Can they finish without distress?</strong></td><td>Completion rate; stop reasons; session duration; observed affect</td><td>≥ 80% complete at least one scored block; stops &lt; 15%; median two-game session ≤ 25 min</td></tr>
+          <tr><td><strong>Does the hardware survive?</strong></td><td>Fault rate per trial; dropped events; reboots; stuck inputs</td><td>&lt; 10% of trials affected; zero unexplained reboots in a 10-minute soak</td></tr>
+          <tr><td><strong>Is the interface learnable?</strong></td><td>Adult setup time; child errors in the first three trials; debrief ratings</td><td>Setup ≤ 10 min; first-three-trial error rate falls by the second session</td></tr>
+          <tr><td><strong>Are scores stable?</strong></td><td>Test–retest ICC (2,1) for primary outcomes; Bland–Altman bias and limits</td><td>ICC ≥ .70 for the primary outcome of each game (exploratory)</td></tr>
+          <tr><td><strong>Do items behave?</strong></td><td>Item difficulty; discrimination; distractor frequencies; option bias</td><td>Discrimination ≥ .20; no item with extreme difficulty (&lt; 15% or &gt; 85% correct) without review</td></tr>
+          <tr><td><strong>Is there floor or ceiling?</strong></td><td>Proportion at minimum or maximum score</td><td>&lt; 30% at floor or ceiling in any age band</td></tr>
+          <tr><td><strong>Does it relate to established tasks?</strong></td><td>Convergent correlations where legally and ethically available</td><td>Expected direction; |r| ≥ .30 with a comparable task (small-N, exploratory)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">These are go/no-go heuristics for a prototype, not regulatory or psychometric standards. A failed gate triggers revision or removal; it is not “fixed” by adding more children.</p>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Sample &amp; design</p>
+        <ul class="small">
+          <li><strong>P1:</strong> 18 children (6 per band), purposive sample, two sessions one week apart. Each child plays two games per session; order counterbalanced.</li>
+          <li><strong>P2:</strong> 60–90 children (20–30 per band), recruited through schools and community groups. Each child plays four games over two sessions; each game receives 30–45 observations.</li>
+          <li><strong>Test–retest:</strong> at least 20 children per game, 7–14 days apart, same form and same time of day where possible.</li>
+          <li><strong>Inclusion:</strong> typically developing children in the age band; no known visual, hearing, or motor condition that would prevent button use, unless the study is specifically adapted.</li>
+          <li><strong>Inclusive recruitment:</strong> language background, gender, and disability diversity are recorded; accessibility adaptations are documented, not treated as protocol deviations.</li>
+          <li><strong>No clinical claims:</strong> children with diagnosed conditions are not recruited for a “diagnostic” study; any concern is signposted, not assessed.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Analysis plan</p>
+        <ul class="small">
+          <li><strong>Descriptive first:</strong> median, IQR, and 95% bootstrap intervals for duration, accuracy, RT, and fault rate.</li>
+          <li><strong>Reliability:</strong> KR-20 or McDonald’s ω for multi-trial accuracy; ICC(2,1) for test–retest; Bland–Altman for absolute agreement.</li>
+          <li><strong>Item analysis:</strong> proportion correct, item–total correlation, distractor frequencies; flag items with negative discrimination or ambiguous distractors.</li>
+          <li><strong>Age:</strong> report by band; do not fit a “growth curve” with 20–30 children per band.</li>
+          <li><strong>Missing data:</strong> report rates and reasons; no imputation for primary outcomes; sensitivity analysis for complete cases.</li>
+          <li><strong>Multiplicity:</strong> label all analyses exploratory; pre-register the primary outcome per game before P2.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Ethics &amp; consent</p>
+        <ul class="small">
+          <li>Parental/guardian consent and child assent, with a one-page picture-and-words information sheet.</li>
+          <li>The child can stop at any time, for any reason, without losing a reward or disappointing an adult. “I don’t want to” ends the game.</li>
+          <li>No diagnostic feedback to parents or teachers. General results are shared; individual concerns are signposted to qualified services.</li>
+          <li>Pseudonymous IDs; the linking key is stored separately and encrypted; no names in filenames or logs.</li>
+          <li>No camera, microphone, or cloud account in V1. Video, if used for usability, is optional, stored locally, and deleted on a fixed schedule.</li>
+          <li>Two adults present in a visible space; no unsupervised child; safeguarding policy applies.</li>
+          <li>Small, non-coercive thanks (a sticker, a certificate) — never a reward for accuracy or completion.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Data dictionary (minimum)</p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>Field</th><th>Example</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td><code>child_id</code></td><td>ADA-07</td><td>Pseudonymous; key stored separately</td></tr>
+              <tr><td><code>age_band</code></td><td>6–8</td><td>Not date of birth</td></tr>
+              <tr><td><code>game_id</code></td><td>G5</td><td>Stable across versions</td></tr>
+              <tr><td><code>form_version</code></td><td>maze-B.1</td><td>Changes with any item or rule change</td></tr>
+              <tr><td><code>trial_id</code></td><td>17</td><td>Within session</td></tr>
+              <tr><td><code>response</code></td><td>button 3</td><td>Raw input, not scored label</td></tr>
+              <tr><td><code>correct</code></td><td>1 / 0 / null</td><td>Null for invalid or incomplete</td></tr>
+              <tr><td><code>rt_ms</code></td><td>512</td><td>Robot timestamp difference</td></tr>
+              <tr><td><code>exclusion</code></td><td>adult_hint</td><td>Reason code, not free text</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn mt-3">
+      <h4>What this pilot cannot answer</h4>
+      <p>It cannot show that the games improve attention, memory, planning, or intelligence. It cannot produce population norms, diagnostic cut-offs, or age equivalents. It cannot establish measurement invariance across languages or disabilities. Those questions require larger, pre-registered studies with independent teams — and, for any claim of training or transfer, a randomised design and a far-transfer outcome (R29).</p>
+    </div>
+
+    <div class="grid-3 mt-3">
+      <article class="card">
+        <div class="card-icon">01</div>
+        <h3>Keep</h3>
+        <p>The game clears the gates, the protocol is understandable, the hardware is stable, and the primary outcome has acceptable preliminary reliability. It moves to a larger validation study — not to a product claim.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">02</div>
+        <h3>Revise</h3>
+        <p>The idea is sound but the interface, item bank, or scoring rule fails. Change one thing, version it, and re-pilot that game. Do not pool data across versions.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">03</div>
+        <h3>Drop</h3>
+        <p>The game cannot be made understandable, safe, or measurement-like within the constraints. Dropping a game is a successful pilot outcome; keeping a bad game is the failure.</p>
+      </article>
+    </div>
+
+    <div class="card mt-3">
+      <p class="kicker" style="margin-bottom:8px">Indicative timeline</p>
+      <div class="grid-4">
+        <div><b>Weeks 1–2</b><p class="small">Expert review, protocol freeze, ethics application.</p></div>
+        <div><b>Weeks 3–4</b><p class="small">Usability pilot P1, observation, interface fixes.</p></div>
+        <div><b>Weeks 5–6</b><p class="small">Revise hardware and protocols; freeze P2 versions.</p></div>
+        <div><b>Weeks 7–10</b><p class="small">Measurement pilot P2, test–retest, item analysis.</p></div>
+      </div>
+      <p class="small" style="margin-top:12px"><strong>Weeks 11–12:</strong> analysis, technical report, go/no-go meeting, and a public-facing summary that states what was <em>not</em> found as clearly as what was.</p>
+    </div>
+  </div>
+</section>
