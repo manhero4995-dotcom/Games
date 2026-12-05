@@ -495,6 +495,78 @@ footer .footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-w
 @media (max-width:760px){footer .footer-top{grid-template-columns:1fr}}
 .visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
 
+/* ---------- Play Lab: film + poster + real play (added v1.1) ---------- */
+.playlab{margin:0 22px 22px;border:2px solid var(--g);border-radius:22px;background:linear-gradient(180deg,var(--gp),#fffdf8 70%);padding:24px}
+.pl-badge{display:inline-block;background:var(--ink);color:#fff;font:800 .66rem var(--mono);letter-spacing:.1em;padding:7px 12px;border-radius:999px}
+.playlab-head h3{font-family:var(--display);font-size:1.55rem;margin:12px 0 6px;letter-spacing:-.01em}
+.playlab-head p{color:var(--ink-2);font-size:.9rem;max-width:760px;margin:0 0 16px}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.pl-film{margin:0}
+.pl-screen{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow-sm)}
+.pl-screen img{width:100%;height:auto;display:block}
+.pl-live{position:absolute;left:10px;top:10px;background:rgba(20,42,48,.88);color:#fff;font:700 .62rem var(--mono);letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+.pl-toggle{position:absolute;right:10px;top:10px;background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:700 .68rem var(--sans);color:var(--ink);cursor:pointer}
+.pl-toggle:hover{background:var(--gp)}
+.pl-film figcaption{font-size:.74rem;color:var(--muted);margin-top:9px;line-height:1.5}
+.pl-film figcaption a{color:var(--g);font-weight:700;text-decoration:none}
+.pl-steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.pl-steps h4{margin:0 0 8px;font-size:.95rem}
+.pl-setup{font-size:.82rem;color:var(--ink-2);background:rgba(12,107,99,.06);border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.pl-steps ol{margin:0;padding-left:0;list-style:none;counter-reset:plstep}
+.pl-steps li{counter-increment:plstep;position:relative;padding:0 0 10px 36px;font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+.pl-steps li:before{content:counter(plstep);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font:800 .7rem var(--mono);display:grid;place-items:center}
+.pl-steps li b{color:var(--ink)}
+.pl-bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.pl-score,.pl-iq{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:rgba(255,253,248,.85)}
+.pl-score h4,.pl-iq h4{margin:0 0 7px;font-size:.88rem}
+.pl-score p,.pl-iq p{margin:0;font-size:.83rem;line-height:1.6;color:var(--ink-2)}
+.pl-iq{border-left:5px solid var(--sun);background:rgba(248,237,207,.35)}
+.pl-poster{margin-top:18px;background:var(--card);border:1px dashed var(--g);border-radius:16px;padding:14px 18px}
+.pl-poster summary{cursor:pointer;font-weight:800;font-size:.85rem;color:var(--ink)}
+.pl-poster img{width:100%;height:auto;display:block;margin-top:12px;border-radius:10px;border:1px solid var(--line)}
+.pl-poster p{font-size:.76rem;color:var(--muted);margin:9px 0 0}
+@media (max-width:900px){.pl-grid,.pl-bottom{grid-template-columns:1fr}}
+@media (max-width:620px){.playlab{margin:0 12px 16px;padding:18px 14px}.pl-live{display:none}}
+/* Play Lab gallery (overview section) */
+.pl-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.pl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.pl-card img{width:100%;height:auto;display:block}
+.pl-card .pl-card-body{padding:12px 14px 14px}
+.pl-card b{font-family:var(--display);font-size:1rem;display:block}
+.pl-card span{font-size:.72rem;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+.pl-card .pl-go{color:var(--teal-dark);font-weight:800;font-size:.72rem;margin-top:8px;display:block}
+.pl-card:hover{transform:translateY(-2px);border-color:var(--teal)}
+@media (max-width:980px){.pl-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pl-gallery{grid-template-columns:1fr}}
+
+/* ---------- Real Test Day section (v1.2) ---------- */
+.pl-screen video{width:100%;height:auto;display:block;background:#000}
+.pl-card video{width:100%;height:auto;display:block;background:#142a30}
+.rt-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rt-photo{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.rt-photo .rt-imgwrap{max-height:380px;overflow:hidden;background:#e9e2d2}
+.rt-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-photo figcaption{padding:13px 16px;font-size:.8rem;line-height:1.55;color:var(--ink-2)}
+.rt-photo figcaption b{color:var(--ink)}
+.rt-photo figcaption a{color:var(--teal-dark)}
+@media (max-width:860px){.rt-photos{grid-template-columns:1fr}}
+.rt-film{margin-top:18px;background:var(--ink);border-radius:22px;padding:18px;color:#e9eee9}
+.rt-film h3{font-family:var(--display);color:#fff;font-size:1.4rem;margin:2px 0 6px}
+.rt-film p{font-size:.86rem;color:#b9cdc7;margin:0 0 14px;max-width:840px}
+.rt-film .pl-screen{border-color:#f0c978;max-width:900px;margin:0 auto}
+.rt-film video{width:100%;height:auto;display:block;background:#000}
+.rt-film figcaption,.rt-film .rt-links{font-size:.78rem;color:#b9cdc7;margin-top:10px;text-align:center}
+.rt-film .rt-links a{color:#f0c978;font-weight:700;text-decoration:none}
+.rt-credits{font-size:.68rem;color:var(--muted);margin-top:14px;line-height:1.6}
+@media print{.rt-film{background:#fff;color:#000}.rt-film h3{color:#000}.rt-film p,.rt-film figcaption,.rt-film .rt-links{color:#444}}
+
+/* ---------- Real Life gallery (v1.3) ---------- */
+.rl-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.rl-gallery .rt-imgwrap{height:232px}
+.rl-gallery figcaption a{color:var(--teal-dark);font-weight:700}
+@media (max-width:980px){.rl-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rl-gallery{grid-template-columns:1fr}}
+
 /* ---------- print ---------- */
 @media print{
   @page{size:A4;margin:14mm}
@@ -513,6 +585,9 @@ footer .footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-w
   a{color:inherit;text-decoration:none}
   .notice{break-inside:avoid}
   .table-wrap{overflow:visible}
+  .pl-toggle,.pl-live,.pl-poster summary{display:none!important}
+  .playlab{break-inside:auto;box-shadow:none}
+  .pl-poster{break-inside:avoid}
   table{min-width:0}
   .ref-list li{break-inside:avoid}
 }
@@ -552,6 +627,23 @@ document.addEventListener('DOMContentLoaded',function(){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-35% 0px -55% 0px'});
     secs.forEach(function(s){io.observe(s);});
   }
+  /* Play Lab film pause buttons + reduced-motion stills */
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.pl-screen').forEach(function(box){
+    var vid=box.querySelector('video'),btn=box.querySelector('.pl-toggle');
+    if(!vid||!btn)return;
+    function syncBtn(){var p=vid.paused;btn.textContent=p?'▶ Play film':'❚❚ Pause film';btn.setAttribute('aria-pressed',p?'true':'false');}
+    btn.addEventListener('click',function(){if(vid.paused){vid.dataset.userPaused='';vid.play();}else{vid.dataset.userPaused='1';vid.pause();}});
+    vid.addEventListener('pause',syncBtn);vid.addEventListener('play',syncBtn);
+    if(reduced){vid.removeAttribute('autoplay');vid.pause();}
+    syncBtn();
+  });
+  if(reduced){document.querySelectorAll('.pl-card video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+  /* Play muted loop films only while visible (browsers pause off-screen autoplay) */
+  if(!reduced&&'IntersectionObserver' in window){
+    var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.dataset.userPaused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}else{v.pause();}});},{threshold:.2});
+    document.querySelectorAll('.pl-video,.pl-card video').forEach(function(v){vio.observe(v);});
+  }
 });
 </script>
 <header class="topbar" id="topbar">
@@ -568,6 +660,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <a href="#evidence">Evidence map</a>
       <a href="#system">System</a>
       <a href="#games">The eight games</a>
+      <a href="#playlab">Play Lab</a>
       <a href="#build">Build</a>
       <a href="#pilot">Pilot</a>
       <a href="#references">References</a>
@@ -585,6 +678,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <p class="hero-dek">Eight child-centred cognitive games, translated from established research tasks into clear play protocols, defensible scores, and a buildable ESP32&nbsp;+&nbsp;tablet platform — without pretending to be a diagnostic test.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#games">Read the eight dossiers <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#playlab">▶ Watch all 8 films</a>
           <a class="btn btn-ghost" href="#build">See the hardware</a>
         </div>
         <div class="hero-stats" aria-label="Dossier at a glance">
@@ -1293,6 +1387,271 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
   </div>
 </section>
+<!-- PLAYLAB OVERVIEW (v1.1) -->
+<section class="section" id="playlab">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Play Lab · Watch first, then play for real</p>
+        <h2>Every game has a film. <span class="thin">Every film ends in a real game.</span></h2>
+        <p class="section-intro">New in v1.1: each of the eight games now has a looping <b>demo film</b> (animated GIF — plays offline, no sound needed, pause button on every film), a printable <b>poster image</b>, and a <b>“How to play — real use”</b> block inside its dossier. Watch the film together, say the rule out loud, do the unscored practice — <b>then</b> score the test block. That order is the whole method.</p>
+      </div>
+      <div class="side-note"><b>Files</b>Films live in <code>assets/demos/</code>, posters in <code>assets/posters/</code>. Everything works offline from this folder — no streaming, no account, no internet needed to play.</div>
+    </div>
+
+    <div class="pl-gallery" aria-label="Demo films for all eight games">
+      <a class="pl-card" href="#game-1"><video src="assets/videos/game1-pattern-demo.webm" poster="assets/posters/game1-pattern-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Pattern Memory lanterns light up, go out, and are rebuilt"></video><span class="pl-card-body"><b>01 · Pattern Memory</b><span>Look → remember → rebuild the lantern pattern · ages 6–11</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-2"><video src="assets/videos/game2-reaction-demo.webm" poster="assets/posters/game2-reaction-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Robot Reflex wait, flash, button press and millisecond score"></video><span class="pl-card-body"><b>02 · Robot Reflex</b><span>Wait… FLASH! Press the matching button · ages 6–11</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-3"><video src="assets/videos/game3-spatial-demo.webm" poster="assets/posters/game3-spatial-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Comet Trail pads light in sequence and the child repeats the path"></video><span class="pl-card-body"><b>03 · Spatial Memory</b><span>Watch the comet trail, tap it back in order · ages 6–11</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-4"><video src="assets/videos/game4-shape-demo.webm" poster="assets/posters/game4-shape-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Shape Sorting by colour, then the rule changes to shape"></video><span class="pl-card-body"><b>04 · Shape Sorting</b><span>Colour game → shape game on the same cards · ages 4–8</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-5"><video src="assets/videos/game5-maze-demo.webm" poster="assets/posters/game5-maze-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Quiet Maze plan on tablet, then trace with the stylus"></video><span class="pl-card-body"><b>05 · Maze Planning</b><span>Draw the plan, then trace it on copper tape · ages 6–11</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-6"><video src="assets/videos/game6-stroop-demo.webm" poster="assets/posters/game6-stroop-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Day Night Stroop — see sun press moon, see moon press sun"></video><span class="pl-card-body"><b>06 · Stroop Day/Night</b><span>See one thing, press its opposite · ages 4–8</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-7"><video src="assets/videos/game7-attention-demo.webm" poster="assets/posters/game7-attention-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Beacon Watch blue sea with one rare gold diamond"></video><span class="pl-card-body"><b>07 · Beacon Watch</b><span>Press only for the rare gold diamond · ages 6–11</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+      <a class="pl-card" href="#game-8"><video src="assets/videos/game8-reasoning-demo.webm" poster="assets/posters/game8-reasoning-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo film: Missing Piece matrix reasoning with four numbered choices"></video><span class="pl-card-body"><b>08 · Missing Piece</b><span>Find the rule, choose the missing piece · ages 6–11</span><span class="pl-go">Watch &amp; play ↓</span></span></a>
+    </div>
+
+    <div class="callout teal mt-3">
+      <h4>🎬 Want to see a real testing session first?</h4>
+      <p>Before you test any child, watch the <a href="#realtest"><b>Real Test Day film</b></a> and the real photos in the next section — how a quiet room, consent, practice, silent scoring and honest feedback actually work, and where this robot honestly fits. <a href="#realtest"><b>Go to Real Test Day ↓</b></a></p>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Real use · the 10-minute routine</p>
+        <div class="principle"><span class="n">1</span><div><h4>Watch (1 min)</h4><p>Play the game’s film once, together. Let the child narrate what will happen next time.</p></div></div>
+        <div class="principle"><span class="n">2</span><div><h4>Say the rule (30 s)</h4><p>Child repeats the rule in their own words: “Gold means press, blue means still.” If they cannot say it, do not score yet.</p></div></div>
+        <div class="principle"><span class="n">3</span><div><h4>Practise unscored</h4><p>2–8 practice trials with feedback. Boredom with the rule is the goal — confusion must be gone before scoring.</p></div></div>
+        <div class="principle"><span class="n">4</span><div><h4>Score the test block</h4><p>Neutral robot, no coaching, no right/wrong sounds where the protocol forbids them. Adult stays silent.</p></div></div>
+        <div class="principle"><span class="n">5</span><div><h4>Write it down &amp; stop</h4><p>Record the one score named in the game’s Play Lab, plus date and version. Stop while it is still fun — a tired child’s score measures tiredness.</p></div></div>
+      </div>
+      <div class="stack">
+        <div class="callout warn">
+          <h4>Serious about IQ? Read this first</h4>
+          <p>These games exercise <b>specific skills that IQ tests also sample</b> — working memory, processing speed, reasoning, attention, flexibility. Playing them can make a child <b>better at these kinds of tasks</b> and more confident with timed, rule-based games. But <b>no game here produces an IQ score</b>, a percentile, or a “brain age”, because none of them is a normed intelligence test. Scores are only meaningful as <b>this child, this game, over time</b>.</p>
+        </div>
+        <div class="callout teal">
+          <h4>When a real IQ answer is needed</h4>
+          <p>Use a validated, normed intelligence test administered by a qualified psychologist under standard conditions — and even then, treat one number as one piece of evidence about one day. If a game score worries you (sudden drop, persistent struggle), that is a reason to talk to a teacher or professional, never to diagnose from the robot.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <p class="kicker" style="margin-bottom:8px">IQ honesty table · what each game can and cannot tell you</p>
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>Game</th><th>Skill it exercises (also in IQ tests)</th><th>Score you write down</th><th>What it can never do</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01 Pattern Memory</strong></td><td>Visual working memory</td><td>Pattern span + cell accuracy</td><td>Give an IQ or memory diagnosis</td></tr>
+            <tr><td><strong>02 Robot Reflex</strong></td><td>Processing speed</td><td>Median correct RT (ms) + accuracy</td><td>Measure intelligence from speed alone</td></tr>
+            <tr><td><strong>03 Spatial Memory</strong></td><td>Visuospatial sequence memory</td><td>Maximum correct span</td><td>Be read as a standard Corsi score</td></tr>
+            <tr><td><strong>04 Shape Sorting</strong></td><td>Cognitive flexibility</td><td>Post-switch accuracy + switch cost</td><td>Label a child “inflexible” from one session</td></tr>
+            <tr><td><strong>05 Maze Planning</strong></td><td>Planning / executive function</td><td>Plan excess length + wall contacts</td><td>Predict school grades</td></tr>
+            <tr><td><strong>06 Stroop Day/Night</strong></td><td>Interference control</td><td>Opposite-block accuracy + cost</td><td>Diagnose attention problems</td></tr>
+            <tr><td><strong>07 Beacon Watch</strong></td><td>Sustained attention</td><td>Hit rate + false alarms + RT wobble</td><td>Diagnose ADHD — never from a game</td></tr>
+            <tr><td><strong>08 Missing Piece</strong></td><td>Fluid / matrix reasoning</td><td>Accuracy by level + error type</td><td>Produce an IQ score (items are original, unnormed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">How to use scores honestly: same game, same version, same setup — then compare the child to their own previous sessions. Practice makes scores rise; that improvement is real learning of the game and its strategies, and should be reported as such, not as rising IQ.</p>
+    </div>
+  </div>
+</section>
+<!-- REAL TEST DAY (v1.2) -->
+<section class="section" id="realtest">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Real life · Inside a real testing place</p>
+        <h2>See how a child is <span class="thin">really tested</span> — before you test yours.</h2>
+        <p class="section-intro">A real test of a child is a calm, one-to-one session in a quiet room: a trained tester, standard tasks, breaks, and scoring against age norms — never a game score at a kitchen table. Watch the 9-second <b>Real Test Day film</b> below, look at the <b>real photos</b>, then use the checklist. Our robot games belong in the <i>practice and play</i> part of that world — they prepare a child for sitting, waiting, listening and trying hard; they do not replace the assessment itself.</p>
+      </div>
+      <div class="side-note"><b>Honest labels</b>The two photos are real (credits below). The film is a storyboard illustration acted step-by-step — this dossier does not film real children, and no child’s test session should ever be posted publicly.</div>
+    </div>
+
+    <div class="rt-photos">
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real/classroom-tablets-photo.jpg" alt="Real photograph: four young children sitting at a yellow classroom table, each using a tablet device" loading="lazy"></div>
+        <figcaption><b>Real life today.</b> Children in a real classroom, each with a tablet at a shared table. This is the natural home of our games: a normal table, a normal lesson, the robot beside the tablet — while <i>scored</i> play is still done one child at a time, without an audience. <span style="color:var(--muted)">Photo: “Tablet en el Aula 06” by abg_colegio, CC BY 2.0, via Flickr/Openverse.</span></figcaption>
+      </figure>
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real/binet-simon-iq-test-plate.jpg" alt="Historical Binet-Simon intelligence test plate asking what is missing in drawings of faces and a figure" loading="lazy"></div>
+        <figcaption><b>Real history.</b> “What is missing in this picture?” — a plate from the Binet–Simon scale, the ancestor of modern IQ tests. A face without eyes, a face without a mouth, a figure without arms: the child must spot what is missing. Today’s normed tests still contain picture-completion tasks like this — but they are scored by age norms, given by trained professionals, and reported in writing. <span style="color:var(--muted)">Plate: J.&thinsp;E. Wallace Wallin, CC BY 4.0, via Wikimedia Commons.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="rt-film">
+      <h3>🎬 Real Test Day — the film (9 seconds, 6 steps)</h3>
+      <p>Press play (with sound off is fine — the captions tell the story). This is the shape of every honest session, robot or paper: agree → prepare → practise → test silently → break → talk about results honestly.</p>
+      <div class="pl-screen">
+        <video controls preload="metadata" poster="assets/real/test-day-storyboard.png" aria-label="Real Test Day storyboard film: consent, quiet room, practice, silent test, break, results talk">
+          <source src="assets/real/test-day-film.webm" type="video/webm">
+          <source src="assets/real/test-day-film.mp4" type="video/mp4">
+          Your browser cannot play video here — download the film below, or open the storyboard poster.
+        </video>
+      </div>
+      <div class="rt-links">
+        <a href="assets/real/test-day-film.webm" download>⬇ Video (WebM)</a> ·
+        <a href="assets/real/test-day-film.mp4" download>⬇ Video (MP4)</a> ·
+        <a href="assets/real/test-day-film.gif" download>⬇ Film (GIF)</a> ·
+        <a href="assets/real/test-day-storyboard.png" download>⬇ Storyboard poster (PNG)</a>
+      </div>
+      <figcaption>Storyboard illustration of a real session — drawn step-by-step for this dossier (not filmed children). Every game’s Play Lab film uses the same steps: practice is helped, the test block is silent.</figcaption>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">What actually happens in a real testing place</p>
+        <div class="principle"><span class="n">1</span><div><h4>Referral &amp; consent</h4><p>A parent, teacher or doctor asks a question (“Is her memory keeping up?”). The tester explains the tests, the adult consents, the child assents. Nobody starts cold.</p></div></div>
+        <div class="principle"><span class="n">2</span><div><h4>Quiet room, one-to-one</h4><p>One child, one trained tester, a closed door. Materials are laid out in advance. Siblings and audiences wait outside — comparisons poison the result.</p></div></div>
+        <div class="principle"><span class="n">3</span><div><h4>Rapport &amp; practice</h4><p>Easy items first. The tester teaches how to answer (never the answers). Anxiety drops; the child learns that trying is safe.</p></div></div>
+        <div class="principle"><span class="n">4</span><div><h4>Standardised test block</h4><p>Same instructions, same timing, same materials for every child — that sameness is what makes scores comparable. No coaching, no hints, breaks when needed.</p></div></div>
+        <div class="principle"><span class="n">5</span><div><h4>Scoring against age norms</h4><p>Raw scores are converted using large norm samples of same-age children. An IQ score is a position <i>among age peers</i> (mean 100, SD 15) — it cannot exist without those norms.</p></div></div>
+        <div class="principle"><span class="n">6</span><div><h4>Written report &amp; feedback</h4><p>Strengths, weaknesses, and next steps in plain language, discussed with the adults. One number never describes a child.</p></div></div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <p class="kicker" style="margin-bottom:8px">Where children are really tested</p>
+          <div class="spec-list">
+            <li><b>Psychology / assessment centre</b><span>Full normed IQ and development tests, trained psychologists, written reports. The right place for an IQ answer.</span></li>
+            <li><b>School</b><span>School psychologist screening and classroom observation; teachers refer, specialists test.</span></li>
+            <li><b>Hospital / developmental clinic</b><span>When the question is medical or developmental — doctor-led team assessments.</span></li>
+            <li><b>Home &amp; classroom (this robot)</b><span>Play, practice, confidence and observation over time. Preparing children for test-like sitting, waiting and rule-following — not testing them.</span></li>
+          </div>
+        </div>
+        <div class="card">
+          <p class="kicker" style="margin-bottom:8px">Our robot’s place in that world</p>
+          <div class="table-wrap">
+            <table class="compact">
+              <thead><tr><th>Use</th><th>?</th></tr></thead>
+              <tbody>
+                <tr><td>Play &amp; practice cognitive games</td><td><strong>Yes — its purpose</strong></td></tr>
+                <tr><td>Observe attention, memory, effort over weeks</td><td><strong>Yes</strong></td></tr>
+                <tr><td>Start a conversation with a teacher</td><td>Yes, carefully worded</td></tr>
+                <tr><td>Give an IQ score or percentile</td><td><strong>No — never</strong></td></tr>
+                <tr><td>Diagnose ADHD, autism, dyslexia…</td><td><strong>No — never</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-3">
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">Before test day</p>
+        <ul class="checklist">
+          <li>Normal sleep the night before; normal breakfast.</li>
+          <li>Glasses / hearing aids on and working.</li>
+          <li>Arrive a little early — rushing raises anxiety.</li>
+          <li>Tell the child: “Some puzzles, some games. Try your best. Breaks are allowed.”</li>
+          <li>Do <b>not</b> coach answers or drill test-like items the night before.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">During</p>
+        <ul class="checklist">
+          <li>One child, one tester, quiet room.</li>
+          <li>Practice first — help is allowed there, never during scoring.</li>
+          <li>Breaks, water, toilet — asking is fine and modelled by the tester.</li>
+          <li>Adults watch silently or wait outside; no phones, no prompting, no comparing with siblings.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker" style="margin-bottom:8px">After</p>
+        <ul class="checklist">
+          <li>Ask: <i>What was tested? Against which age group? What are the strengths?</i></li>
+          <li>Ask: <i>What happens next, and when do we review?</i></li>
+          <li>Keep the written report; share it only with those who need it.</li>
+          <li>Use robot-game scores only as “this child vs. last month” practice notes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn mt-3">
+      <h4>Red flags — walk away from these claims</h4>
+      <p>Anyone who sells you an <b>instant IQ number from a toy, app or one game session</b>; who diagnoses a condition from a score; who compares your child to a sibling or classmate from one sitting; or who refuses to show the norms and the written report. Real testing is slower, quieter, kinder — and it shows its working.</p>
+    </div>
+
+    <p class="rt-credits">Photo credits: (1) “Tablet en el Aula 06” — abg_colegio, CC BY 2.0, via Flickr (Openverse), cropped by CSS only. (2) Binet–Simon “What is missing in this picture?” plate — J.&thinsp;E. Wallace Wallin, CC BY 4.0, via Wikimedia Commons. The Real Test Day film and storyboard are original illustrations for this dossier. Named instruments (Wechsler, Stanford–Binet, Raven’s, Corsi, TEA-Ch…) remain the property of their rights holders; no modern test items are reproduced. More real-life classroom photos and a photo film: <a href="#reallife"><b>Real Life gallery ↓</b></a></p>
+  </div>
+</section>
+<!-- REAL LIFE GALLERY (v1.3) -->
+<section class="section" id="reallife">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Real life · Real photos &amp; a photo film</p>
+        <h2>Real children. Real tables. <span class="thin">Real thinking.</span></h2>
+        <p class="section-intro">These are <b>real photographs</b> of children playing, sorting, building, programming and thinking — in real classrooms and at real tables, by real photographers (credits under every photo). They do not show our robot, and nobody in them is taking an IQ test for the camera. They show the <b>real-life places and moments our games are made for</b> — so you can see exactly where to use each game, and how a testing place really feels: quiet, one child at a time, an adult watching kindly and saying very little.</p>
+      </div>
+      <div class="side-note"><b>How to use this gallery</b>Open a photo, then open the linked game. Ask: “Where is the child sitting? Who is watching? What are their hands doing?” — then set up your table the same way.</div>
+    </div>
+
+    <div class="rt-film">
+      <h3>🎬 Photo film — real life in 18 seconds</h3>
+      <p>Press play. Six real photos, three seconds each, slow zoom, with a caption telling you which game each moment belongs to. Made from the licensed photos below — the captions are ours, the photographs are real.</p>
+      <div class="pl-screen">
+        <video controls preload="metadata" poster="assets/real-life/photo-film-poster.jpg" aria-label="Photo film of real-life classroom photos: sorting blocks, adult observing, robotics class, tablets with teacher, cube board game, chess tournament">
+          <source src="assets/real-life/real-life-photo-film.webm" type="video/webm">
+          <source src="assets/real-life/real-life-photo-film.mp4" type="video/mp4">
+          Your browser cannot play video here — download the film below.
+        </video>
+      </div>
+      <div class="rt-links">
+        <a href="assets/real-life/real-life-photo-film.webm" download>⬇ Video (WebM)</a> ·
+        <a href="assets/real-life/real-life-photo-film.mp4" download>⬇ Video (MP4)</a> ·
+        <a href="assets/real-life/ipad-observation.jpg" download>⬇ Poster photo (JPG)</a>
+      </div>
+      <figcaption>Photo film made from the six real photos in this gallery (slow zoom + captions). It is not a recording of a test session — no child’s assessment is ever filmed for this dossier.</figcaption>
+    </div>
+
+    <div class="rl-gallery">
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real-life/blocks-hands.jpg" alt="Real photo close-up: a child's hands sorting colourful wooden blocks by colour and shape on a table"></div>
+        <figcaption><b>Hands sorting colours &amp; shapes.</b> A child’s hands place red, green, blue and yellow pieces — real sorting work, like <a href="#game-4">Game 04 Shape Shift</a> and <a href="#game-1">Game 01 Pattern Lanterns</a>. <span style="color:var(--muted)">Photo: Shixart1985, CC BY 2.0, Wikimedia Commons.</span></figcaption>
+      </figure>
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real-life/ipad-observation.jpg" alt="Real photo: a woman adult sits watching quietly holding a blank worksheet while two children work with a tablet at a school table, a boy helping them"></div>
+        <figcaption><b>Adult watches, child works.</b> Look on the left: an adult holding a blank worksheet, watching and <i>not coaching</i> — exactly our scored-test rule for every game. Help belongs in practice time. <span style="color:var(--muted)">Photo: flickingerbrad, CC BY 2.0, Flickr.</span></figcaption>
+      </figure>
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real-life/robotics-class.jpg" alt="Real photo: school children at classroom tables with laptops and a small wheeled robot they are programming"></div>
+        <figcaption><b>Children + a robot in class.</b> Laptops and a small robot on the table — children learning by programming the machine. This is the classroom our robot was built for. <span style="color:var(--muted)">Photo: MIPT Photostream, CC BY 2.0, Flickr.</span></figcaption>
+      </figure>
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real-life/tablets-teacher.jpg" alt="Real photo: a teacher sitting at a round classroom table with young children each using a tablet"></div>
+        <figcaption><b>Teacher at the table.</b> Practice together first — the teacher shows, children try, nobody is scored yet. This is the start of every game in our <a href="#playlab">Play Lab</a>. <span style="color:var(--muted)">Photo: abg_colegio, CC BY 2.0, Flickr.</span></figcaption>
+      </figure>
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real-life/board-cube-game.jpg" alt="Real photo: a girl and a boy smiling and concentrating together over a colourful 3D cube board game"></div>
+        <figcaption><b>Thinking game, together.</b> Two children concentrating on a 3D cube puzzle game — the same happy, hard thinking as <a href="#game-8">Game 08 Missing Piece</a> matrix reasoning. <span style="color:var(--muted)">Photo: PlaSmart Inc, CC BY 2.0, Flickr.</span></figcaption>
+      </figure>
+      <figure class="rt-photo">
+        <div class="rt-imgwrap"><img src="assets/real-life/chess-tournament.jpg" alt="Real photo: a long hall of children sitting quietly playing chess in a school tournament, concentrating for a long time"></div>
+        <figcaption><b>Quiet focus, long tables.</b> A hall full of children playing chess in silence — sustaining attention for a long time, like <a href="#game-7">Game 07 Beacon Watch</a>. Notice: orderly, calm, no audience noise. <span style="color:var(--muted)">Photo: ninahale, CC BY 2.0, Flickr.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="card mt-3">
+      <p class="kicker" style="margin-bottom:8px">See it in real life → Play it in our game</p>
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>Real-life moment (photo above)</th><th>Our game to play there</th><th>Set-up to copy</th></tr></thead>
+          <tbody>
+            <tr><td>Hands sorting colours &amp; shapes</td><td><a href="#game-4"><strong>04 Shape Shift</strong></a> · <a href="#game-1"><strong>01 Pattern Lanterns</strong></a></td><td>One child, cards/blocks in hands reach, bins left &amp; right</td></tr>
+            <tr><td>Adult watching silently with worksheet</td><td><strong>Every scored block</strong></td><td>Adult to the side, blank sheet, no coaching, kind face</td></tr>
+            <tr><td>Children programming a small robot</td><td><strong>Whole robot project</strong></td><td>Robot + tablet on a normal classroom table, cables safe</td></tr>
+            <tr><td>Teacher practising tablets with children</td><td><strong>Play Lab routine</strong></td><td>Watch film → say rule out loud → unscored practice</td></tr>
+            <tr><td>Two children, hard thinking game</td><td><a href="#game-8"><strong>08 Missing Piece</strong></a> · <a href="#game-5"><strong>05 Quiet Maze</strong></a></td><td>One puzzle at a time, unlimited thinking time, no timer shown</td></tr>
+            <tr><td>Hall of quiet chess focus</td><td><a href="#game-7"><strong>07 Beacon Watch</strong></a> · <a href="#game-6"><strong>06 Day/Night</strong></a></td><td>Quiet room, one child, short session, real break after</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Set up like the photos — normal table, materials ready before the child sits, adult calm and quiet during scoring — and the games work as designed. The photos are real, licensed CC BY photographs of other people’s classrooms; they illustrate the setting, they do not show our robot or any child’s test result. Full credits: <code>assets/real-life/CREDITS.md</code>.</p>
+    </div>
+  </div>
+</section>
 <section class="game g1" id="game-1">
   <div class="game-head">
     <div>
@@ -1535,6 +1894,48 @@ commission = FP / (TP + FP + FN)</div>
       <p class="small" style="margin-top:10px"><strong>Wiring notes:</strong> WS2812B data through a 74AHCT125 level shifter; 330 Ω series resistor and 1000 µF bulk capacitor at the matrix; common ground; green button active-low with 10 kΩ pull-up and 100 nF debounce; all child-accessible edges rounded. Screen calibration card (grid size in mm, brightness, stand angle) is part of the session setup.</p>
     </article>
   </div>
+<!-- PLAYLAB:1 -->
+  <section class="playlab" aria-label="Play Lab for Pattern Memory: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows the lanterns light up, go out, and are rebuilt tap by tap. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game1-pattern-demo.webm" poster="assets/posters/game1-pattern-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Pattern Memory: the lanterns light up, go out, and are rebuilt tap by tap"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Look → Remember → Rebuild → Score ·
+          <a href="assets/videos/game1-pattern-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game1-pattern-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game1-pattern-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game1-pattern-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Robot face (or tablet 5 × 5 grid) in front of the child. Green confirm button reachable.</p>
+        <ol>
+          <li><b>Setup (adult, 1 min).</b> Quiet table, child seated where all 25 squares are visible. Run 2 practice patterns unscored.</li>
+          <li><b>Adult says:</b> “Watch the lanterns light up. Then lights out — you build the same picture from memory.”</li>
+          <li><b>Child plays.</b> Study 3 s → grid blanks → child taps squares → taps again to undo a mistake → press green confirm. One pattern at a time.</li>
+          <li><b>Stop rule.</b> End after 8 scored patterns or ≈10 min. Praise effort (“you held 5 lanterns in your head”), never a label.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Pattern span</b> (largest exact pattern) + <b>cell accuracy</b> (hits / misses / false taps per pattern). Write the span and date — progress means <i>this child vs. last month</i>, not vs. a norm table.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> visual working memory — also sampled by IQ subtests. <b>Not an IQ score:</b> our patterns, timing and scoring are new, so no IQ number, percentile or “brain age” can be read from it.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game1-pattern-poster.png" alt="Play poster for Pattern Memory with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:1 -->
   <div class="game-foot"><span><b>Design note:</b> a span is a description of one performance, not a label for a child.</span><a class="next" href="#game-2">Next · 02 Reaction Time →</a></div>
 </section>
 <section class="game g2" id="game-2">
@@ -1790,6 +2191,48 @@ serial.emit("trial.end", outcome(edge, t0))</div>
       <div class="callout sun" style="margin-top:10px;padding:12px 14px"><strong>Validation task 0:</strong> before any child touches the robot, run 200 trials with a photodiode and a solenoid finger. Publish the offset distribution. If the offset is unstable, the RT game is not ready for research.</div>
     </article>
   </div>
+<!-- PLAYLAB:2 -->
+  <section class="playlab" aria-label="Play Lab for Robot Reflex: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows the wait, the flash, the matching button press and the millisecond score. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game2-reaction-demo.webm" poster="assets/posters/game2-reaction-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Robot Reflex: the wait, the flash, the matching button press and the millisecond score"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Wait → Flash! → Timed on robot → Score ·
+          <a href="assets/videos/game2-reaction-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game2-reaction-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game2-reaction-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game2-reaction-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Four big buttons in a row, robot face facing the child, dominant hand free.</p>
+        <ol>
+          <li><b>Setup.</b> Buttons 1–4 in reach. 4 practice trials: first any-button, then match symbol + colour.</li>
+          <li><b>Adult says:</b> “Wait for the light… GO — press the matching button as fast as you can.”</li>
+          <li><b>Child plays.</b> Random wait 1.2–3 s (so guessing fails) → flash → one press → robot stamps the time. Rest 2 s between trials.</li>
+          <li><b>Stop rule.</b> 16 scored trials max. If the child starts slamming buttons, pause and re-teach waiting.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Median correct reaction time (ms)</b> + accuracy %. Anticipations (&lt;150 ms) and misses are logged, never averaged in as “fast”.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> processing speed — IQ tests sample it, but real IQ batteries combine many abilities under normed conditions. <b>This game gives a reaction time, not an IQ.</b></p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game2-reaction-poster.png" alt="Play poster for Robot Reflex with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:2 -->
   <div class="game-foot"><span><b>Design note:</b> “fast” is only meaningful next to “correct”.</span><a class="next" href="#game-3">Next · 03 Spatial Memory →</a></div>
 </section>
 <section class="game g3" id="game-3">
@@ -2040,6 +2483,48 @@ first_error = index of first mismatching tap (1-based)
       <div class="callout sun" style="margin-top:10px;padding:12px 14px"><strong>Construct check:</strong> if the tray layout is changed, the game version changes. Do not compare spans across layouts. The first validation study should test whether the new layout produces a similar developmental gradient to the published Corsi data — not assume it.</div>
     </article>
   </div>
+<!-- PLAYLAB:3 -->
+  <section class="playlab" aria-label="Play Lab for Spatial Memory: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows pads light in sequence, then the child repeats the path in order. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game3-spatial-demo.webm" poster="assets/posters/game3-spatial-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Spatial Memory: pads light in sequence, then the child repeats the path in order"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Watch → Hold order → Repeat → Score ·
+          <a href="assets/videos/game3-spatial-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game3-spatial-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game3-spatial-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game3-spatial-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Nine-pad constellation tray (irregular layout) flat on the table, child on the side with the lowest pad number hidden — layout never changes mid-study.</p>
+        <ol>
+          <li><b>Setup.</b> Tray fixed in place. 2 practice paths (length 2–3) unscored, adult taps slowly.</li>
+          <li><b>Adult says:</b> “Watch the comet. Then tap the same places, in the same order.”</li>
+          <li><b>Child plays.</b> Pads light 600 ms on / 200 ms gap → child taps the path back. Wrong order = that trial ends kindly: “Watch again.”</li>
+          <li><b>Stop rule.</b> Stop after 3 misses at a length, or ≈10 min. Offer a break — memory games tire fast.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Maximum correct sequence span</b> + errors by position. Order errors are data, not carelessness — record which step broke.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> visuospatial working memory (the Corsi idea). <b>Not a Corsi score and not an IQ:</b> this tray, timing and scoring are new; published Corsi norms must not be applied to it.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game3-spatial-poster.png" alt="Play poster for Spatial Memory with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:3 -->
   <div class="game-foot"><span><b>Design note:</b> a sequence is not a bag of locations. Order is the measurement.</span><a class="next" href="#game-4">Next · 04 Shape Sorting →</a></div>
 </section>
 <section class="game g4" id="game-4">
@@ -2288,6 +2773,48 @@ new_rule_error = sorted by a non-cued dimension
       <div class="callout sun" style="margin-top:10px;padding:12px 14px"><strong>Counterbalance:</strong> the order of the two dimensions (colour-first vs shape-first) is randomized across children, not within a child. Record the order. Do not let the child choose the dimension; choice changes the task.</div>
     </article>
   </div>
+<!-- PLAYLAB:4 -->
+  <section class="playlab" aria-label="Play Lab for Shape Sorting: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows sorting yellow/blue, then the rule switches to star/droplet on the same cards. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game4-shape-demo.webm" poster="assets/posters/game4-shape-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Shape Sorting: sorting yellow/blue, then the rule switches to star/droplet on the same cards"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Sort by colour → Rule changes → Let go → Score ·
+          <a href="assets/videos/game4-shape-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game4-shape-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game4-shape-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game4-shape-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Left/right bin buttons, a small deck of bivalent cards (yellow star, blue droplet, blue star, yellow droplet). Adult swaps button caps at the switch.</p>
+        <ol>
+          <li><b>Setup.</b> Caps: yellow (left) / blue (right). 4 practice cards unscored — child sorts by colour, adult confirms setup only.</li>
+          <li><b>Adult says:</b> “Now the rule changes! Same cards — sort by SHAPE. Star left, droplet right.”</li>
+          <li><b>Child plays.</b> One card at a time, press left/right bin. No “wrong!” during scored trials — robot stays neutral.</li>
+          <li><b>Stop rule.</b> 16 post-switch trials or ≈8 min. If frustrated, return to colour game as a cool-down success.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Post-switch accuracy</b> and <b>switch cost</b> (first 4 trials after the change vs. later). Perseverative errors (old rule answers) are the interesting data.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> cognitive flexibility / set-shifting, sampled in intelligence batteries. <b>Not an IQ score:</b> no norms exist for this card/button version.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game4-shape-poster.png" alt="Play poster for Shape Sorting with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:4 -->
   <div class="game-foot"><span><b>Design note:</b> the error is often the habit, not the answer.</span><a class="next" href="#game-5">Next · 05 Maze Planning →</a></div>
 </section>
 <section class="game g5" id="game-5">
@@ -2620,6 +3147,48 @@ first_move_s   = start_release - go_cue
       <p class="small" style="margin-top:10px"><strong>Calibration &amp; maintenance:</strong> copper tape oxidises and contact resistance drifts. Clean wall ends with isopropyl alcohol before each session, verify all three channels with a test stylus, and replace overlays when the tick becomes intermittent. Overlay identity is selected by the adult in V1; there is no automatic overlay detection, so a mismatched map invalidates the trial.</p>
     </article>
   </div>
+<!-- PLAYLAB:5 -->
+  <section class="playlab" aria-label="Play Lab for Maze Planning: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows drawing the plan on the tablet, then tracing it with the stylus on the copper maze. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game5-maze-demo.webm" poster="assets/posters/game5-maze-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Maze Planning: drawing the plan on the tablet, then tracing it with the stylus on the copper maze"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Study → Draw plan → Trace → Score ·
+          <a href="assets/videos/game5-maze-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game5-maze-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game5-maze-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game5-maze-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Copper-tape maze board (overlay A/B/C), grounded stylus, tablet beside the board showing the same maze plan-first. Wall contact gives a soft tick — <b>never a shock</b>.</p>
+        <ol>
+          <li><b>Setup.</b> Overlay fixed, stylus tethered. One demo maze unscored where the adult traces slowly.</li>
+          <li><b>Adult says:</b> “First draw your route on the tablet. Then trace YOUR plan on the board. Walls tick — just keep going.”</li>
+          <li><b>Child plays.</b> Study board → finger-draw plan (1 erase) → press “trace” → follow plan with stylus from START to GOAL. Deviations allowed, logged.</li>
+          <li><b>Stop rule.</b> One maze ≈3–4 min. Stop the set after 3 mazes or if the child is rubbing the board/edges — check tape integrity.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Plan excess length</b> (plan vs. shortest route), <b>wall contacts</b>, and <b>completion</b> — separately for plan and trace. A perfect trace of a wrong plan is still a planning error.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> planning / executive function, cousin of maze subtests in IQ batteries. <b>Not an IQ score:</b> finger-plan + stylus trace is a new task with no norms.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game5-maze-poster.png" alt="Play poster for Maze Planning with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:5 -->
   <div class="game-foot"><span><b>Design note:</b> the plan is a hypothesis; the trace is the experiment.</span><a class="next" href="#game-6">Next · 06 Stroop →</a></div>
 </section>
 <section class="game g6" id="game-6">
@@ -2931,6 +3500,48 @@ double_press  = flagged, first press used
       <div class="callout sun" style="margin-top:10px;padding:12px 14px"><strong>Accessibility:</strong> sun and moon are distinguished by shape as well as colour; button caps are large and raised; no reading is required. The LED face is small, so check visibility at 40–50 cm and offer a tablet mirror for children with low vision — but keep the robot as the timed stimulus.</div>
     </article>
   </div>
+<!-- PLAYLAB:6 -->
+  <section class="playlab" aria-label="Play Lab for Stroop — Day / Night: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows sun means press moon, moon means press sun — the deliberate conflict. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game6-stroop-demo.webm" poster="assets/posters/game6-stroop-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Stroop — Day / Night: sun means press moon, moon means press sun — the deliberate conflict"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Copy practice → Opposite → No sound → Score ·
+          <a href="assets/videos/game6-stroop-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game6-stroop-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game6-stroop-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game6-stroop-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Robot face centre, sun button left, moon button right (caps fixed). Practice must be boring before scoring starts.</p>
+        <ol>
+          <li><b>Setup.</b> COPY block first (see sun → press sun), 8 practice trials until the child gets ≥7 right.</li>
+          <li><b>Adult says:</b> “Now the trick rule: see a SUN, press MOON. See a MOON, press SUN. One press.”</li>
+          <li><b>Child plays.</b> OPPOSITE block, 16 trials, random order. Robot gives <b>no</b> right/wrong sound during scored trials.</li>
+          <li><b>Stop rule.</b> ≈5–8 min total. If the child cannot hold the opposite rule after practice, score stays at practice — do not force the test block.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Opposite-block accuracy</b> and <b>interference cost</b> (opposite vs. copy accuracy/time). Errors where the child pressed what they <i>saw</i> are the classic interference errors — note them.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> interference control / executive function, which intelligence batteries sample. <b>Not an IQ score</b> — and no reading is required, unlike classic Stroop.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game6-stroop-poster.png" alt="Play poster for Stroop — Day / Night with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:6 -->
   <div class="game-foot"><span><b>Design note:</b> the rule is simple; the conflict is the measurement.</span><a class="next" href="#game-7">Next · 07 Attention →</a></div>
 </section>
 <section class="game g7" id="game-7">
@@ -3244,6 +3855,48 @@ d_prime     = z((hits + .5)/(targets + 1)) - z((fa + .5)/(non_targets + 1))</div
       <div class="callout sun" style="margin-top:10px;padding:12px 14px"><strong>Accessibility &amp; safety:</strong> the target is defined by shape and colour (gold diamond vs blue dot), not colour alone; the button is large and raised; no reading is required. Keep sessions under 6 minutes, allow breaks, cap brightness, and avoid rapid flashing. A 5 × 5 face is small — check visibility at 40–50 cm and offer a larger duplicate display only if it does not add a timing cue.</div>
     </article>
   </div>
+<!-- PLAYLAB:7 -->
+  <section class="playlab" aria-label="Play Lab for Beacon Watch: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows a long blue sea, one rare gold diamond, and the discipline of hands-still. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game7-attention-demo.webm" poster="assets/posters/game7-attention-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Beacon Watch: a long blue sea, one rare gold diamond, and the discipline of hands-still"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Watch sea → Gold = press → No warning → Score ·
+          <a href="assets/videos/game7-attention-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game7-attention-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game7-attention-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game7-attention-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Robot face showing the “sea”, one green button only. Quiet room — this game needs low distraction by design.</p>
+        <ol>
+          <li><b>Setup.</b> 1 practice minute unscored. Confirm the child can press within the window when gold appears.</li>
+          <li><b>Adult says:</b> “You are the lighthouse keeper. Press GREEN only for the gold diamond. Everything else — hands still.”</li>
+          <li><b>Child plays.</b> 48 short windows, 12 with gold. No sound or countdown warns of the target. Adult watches silently, no prompting.</li>
+          <li><b>Stop rule.</b> One run ≈4–6 min, then a real break. Fidgeting is data (false alarms), not misbehaviour to punish.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Hit rate</b> (gold pressed in time), <b>false alarms</b> (presses on blue/white/amber), and <b>RT variability</b> across the run — fatigue shows as rising wobble.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> sustained attention supports every IQ subtest, but attention itself is not IQ. <b>This game cannot diagnose ADHD or attention problems</b> — it only describes this session’s watching.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game7-attention-poster.png" alt="Play poster for Beacon Watch with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:7 -->
   <div class="game-foot"><span><b>Design note:</b> vigilance is the ability to stay ready when the interesting thing is absent.</span><a class="next" href="#game-8">Next · 08 Number &amp; Pattern →</a></div>
 </section>
 <section class="game g8" id="game-8">
@@ -3547,6 +4200,48 @@ rt_median   = median(rt_all_items)
       <div class="callout sun" style="margin-top:10px;padding:12px 14px"><strong>Safety &amp; accessibility:</strong> large high-contrast options, 50–60 cm viewing distance, no flashing, no time pressure shown. Shape and count rules avoid colour-only dependence. Button numerals are large; the adult may read the numerals aloud if needed, but must not name shapes or rules.</div>
     </article>
   </div>
+<!-- PLAYLAB:8 -->
+  <section class="playlab" aria-label="Play Lab for Missing Piece: film, poster and real-use instructions">
+    <div class="playlab-head">
+      <span class="pl-badge">▶ PLAY LAB · FILM + POSTER + REAL PLAY</span>
+      <h3>Watch it first — then play it for real</h3>
+      <p>The short film shows reading the 3 × 3 rule, choosing the missing piece, pressing its number. Watch it together once, say the rule out loud, do the unscored practice, <b>then</b> score the test block.</p>
+    </div>
+    <div class="pl-grid">
+      <figure class="pl-film">
+        <div class="pl-screen">
+          <video class="pl-video" src="assets/videos/game8-reasoning-demo.webm" poster="assets/posters/game8-reasoning-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Demo video for Missing Piece: reading the 3 × 3 rule, choosing the missing piece, pressing its number"></video>
+          <span class="pl-live">DEMO VIDEO · loops · sound not needed</span>
+          <button class="pl-toggle" type="button" aria-pressed="false">❚❚ Pause film</button>
+        </div>
+        <figcaption>Film steps: Study rule → Empty cell → Choose 1–4 → Score ·
+          <a href="assets/videos/game8-reasoning-demo.webm" download>⬇ Video (WebM)</a> ·
+          <a href="assets/videos/game8-reasoning-demo.mp4" download>⬇ Video (MP4)</a> ·
+          <a href="assets/demos/game8-reasoning-demo.gif" download>⬇ Film (GIF)</a> ·
+          <a href="assets/posters/game8-reasoning-poster.png" download>⬇ Poster (PNG)</a></figcaption>
+      </figure>
+      <div class="pl-steps">
+        <h4>How to play — real use (≈10 minutes)</h4>
+        <p class="pl-setup"><b>On the table:</b> Tablet shows an original 3 × 3 matrix (bottom-right empty) + 4 options numbered 1–4 matching the four buttons. No timer visible.</p>
+        <ol>
+          <li><b>Setup.</b> 2 unscored example items where the adult thinks the rule out loud: “Shape changes down, count changes across…”</li>
+          <li><b>Adult says:</b> “Find the rule. Which piece completes the pattern? Press its number.”</li>
+          <li><b>Child plays.</b> One item at a time, unlimited thinking time within the session cap. No feedback during a level set.</li>
+          <li><b>Stop rule.</b> ≈9 min / one level set. If the child guesses randomly, drop a level — guessing is not reasoning data.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-score"><h4>✎ Write this score down</h4><p><b>Accuracy by level</b> (count → shape+count → transformation) + <b>error type</b> (wrong-shape vs. wrong-count vs. random). The error pattern is the evidence.</p></div>
+      <div class="pl-iq"><h4>IQ — the honest answer</h4><p><b>Skill shared with IQ tests:</b> fluid/matrix reasoning is the closest cousin to IQ-test items — <b>but these are original items with no norms</b>, so the result is a level profile, never an IQ score. A real IQ needs a validated, normed test given by a qualified professional.</p></div>
+    </div>
+    <details class="pl-poster">
+      <summary>🖼 Poster image — tap to enlarge / print for the wall of the room</summary>
+      <img src="assets/posters/game8-reasoning-poster.png" alt="Play poster for Missing Piece with the four how-to-play steps" loading="lazy">
+      <p>Print tip: A4 landscape, colour. The poster repeats the film’s 4 steps so a new adult can run the game without re-reading the dossier.</p>
+    </details>
+  </section>
+<!-- /PLAYLAB:8 -->
   <div class="game-foot"><span><b>Design note:</b> the item is the hypothesis; the error pattern is the evidence.</span><a class="next" href="#build">Next · Build &amp; pilot →</a></div>
 </section>
 <section class="section" id="build">

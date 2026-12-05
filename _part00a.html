@@ -495,6 +495,78 @@ footer .footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-w
 @media (max-width:760px){footer .footer-top{grid-template-columns:1fr}}
 .visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
 
+/* ---------- Play Lab: film + poster + real play (added v1.1) ---------- */
+.playlab{margin:0 22px 22px;border:2px solid var(--g);border-radius:22px;background:linear-gradient(180deg,var(--gp),#fffdf8 70%);padding:24px}
+.pl-badge{display:inline-block;background:var(--ink);color:#fff;font:800 .66rem var(--mono);letter-spacing:.1em;padding:7px 12px;border-radius:999px}
+.playlab-head h3{font-family:var(--display);font-size:1.55rem;margin:12px 0 6px;letter-spacing:-.01em}
+.playlab-head p{color:var(--ink-2);font-size:.9rem;max-width:760px;margin:0 0 16px}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.pl-film{margin:0}
+.pl-screen{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow-sm)}
+.pl-screen img{width:100%;height:auto;display:block}
+.pl-live{position:absolute;left:10px;top:10px;background:rgba(20,42,48,.88);color:#fff;font:700 .62rem var(--mono);letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+.pl-toggle{position:absolute;right:10px;top:10px;background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:700 .68rem var(--sans);color:var(--ink);cursor:pointer}
+.pl-toggle:hover{background:var(--gp)}
+.pl-film figcaption{font-size:.74rem;color:var(--muted);margin-top:9px;line-height:1.5}
+.pl-film figcaption a{color:var(--g);font-weight:700;text-decoration:none}
+.pl-steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.pl-steps h4{margin:0 0 8px;font-size:.95rem}
+.pl-setup{font-size:.82rem;color:var(--ink-2);background:rgba(12,107,99,.06);border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.pl-steps ol{margin:0;padding-left:0;list-style:none;counter-reset:plstep}
+.pl-steps li{counter-increment:plstep;position:relative;padding:0 0 10px 36px;font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+.pl-steps li:before{content:counter(plstep);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font:800 .7rem var(--mono);display:grid;place-items:center}
+.pl-steps li b{color:var(--ink)}
+.pl-bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.pl-score,.pl-iq{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:rgba(255,253,248,.85)}
+.pl-score h4,.pl-iq h4{margin:0 0 7px;font-size:.88rem}
+.pl-score p,.pl-iq p{margin:0;font-size:.83rem;line-height:1.6;color:var(--ink-2)}
+.pl-iq{border-left:5px solid var(--sun);background:rgba(248,237,207,.35)}
+.pl-poster{margin-top:18px;background:var(--card);border:1px dashed var(--g);border-radius:16px;padding:14px 18px}
+.pl-poster summary{cursor:pointer;font-weight:800;font-size:.85rem;color:var(--ink)}
+.pl-poster img{width:100%;height:auto;display:block;margin-top:12px;border-radius:10px;border:1px solid var(--line)}
+.pl-poster p{font-size:.76rem;color:var(--muted);margin:9px 0 0}
+@media (max-width:900px){.pl-grid,.pl-bottom{grid-template-columns:1fr}}
+@media (max-width:620px){.playlab{margin:0 12px 16px;padding:18px 14px}.pl-live{display:none}}
+/* Play Lab gallery (overview section) */
+.pl-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.pl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.pl-card img{width:100%;height:auto;display:block}
+.pl-card .pl-card-body{padding:12px 14px 14px}
+.pl-card b{font-family:var(--display);font-size:1rem;display:block}
+.pl-card span{font-size:.72rem;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+.pl-card .pl-go{color:var(--teal-dark);font-weight:800;font-size:.72rem;margin-top:8px;display:block}
+.pl-card:hover{transform:translateY(-2px);border-color:var(--teal)}
+@media (max-width:980px){.pl-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pl-gallery{grid-template-columns:1fr}}
+
+/* ---------- Real Test Day section (v1.2) ---------- */
+.pl-screen video{width:100%;height:auto;display:block;background:#000}
+.pl-card video{width:100%;height:auto;display:block;background:#142a30}
+.rt-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rt-photo{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.rt-photo .rt-imgwrap{max-height:380px;overflow:hidden;background:#e9e2d2}
+.rt-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-photo figcaption{padding:13px 16px;font-size:.8rem;line-height:1.55;color:var(--ink-2)}
+.rt-photo figcaption b{color:var(--ink)}
+.rt-photo figcaption a{color:var(--teal-dark)}
+@media (max-width:860px){.rt-photos{grid-template-columns:1fr}}
+.rt-film{margin-top:18px;background:var(--ink);border-radius:22px;padding:18px;color:#e9eee9}
+.rt-film h3{font-family:var(--display);color:#fff;font-size:1.4rem;margin:2px 0 6px}
+.rt-film p{font-size:.86rem;color:#b9cdc7;margin:0 0 14px;max-width:840px}
+.rt-film .pl-screen{border-color:#f0c978;max-width:900px;margin:0 auto}
+.rt-film video{width:100%;height:auto;display:block;background:#000}
+.rt-film figcaption,.rt-film .rt-links{font-size:.78rem;color:#b9cdc7;margin-top:10px;text-align:center}
+.rt-film .rt-links a{color:#f0c978;font-weight:700;text-decoration:none}
+.rt-credits{font-size:.68rem;color:var(--muted);margin-top:14px;line-height:1.6}
+@media print{.rt-film{background:#fff;color:#000}.rt-film h3{color:#000}.rt-film p,.rt-film figcaption,.rt-film .rt-links{color:#444}}
+
+/* ---------- Real Life gallery (v1.3) ---------- */
+.rl-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.rl-gallery .rt-imgwrap{height:232px}
+.rl-gallery figcaption a{color:var(--teal-dark);font-weight:700}
+@media (max-width:980px){.rl-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rl-gallery{grid-template-columns:1fr}}
+
 /* ---------- print ---------- */
 @media print{
   @page{size:A4;margin:14mm}
@@ -513,6 +585,9 @@ footer .footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-w
   a{color:inherit;text-decoration:none}
   .notice{break-inside:avoid}
   .table-wrap{overflow:visible}
+  .pl-toggle,.pl-live,.pl-poster summary{display:none!important}
+  .playlab{break-inside:auto;box-shadow:none}
+  .pl-poster{break-inside:avoid}
   table{min-width:0}
   .ref-list li{break-inside:avoid}
 }
@@ -551,6 +626,23 @@ document.addEventListener('DOMContentLoaded',function(){
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-35% 0px -55% 0px'});
     secs.forEach(function(s){io.observe(s);});
+  }
+  /* Play Lab film pause buttons + reduced-motion stills */
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.pl-screen').forEach(function(box){
+    var vid=box.querySelector('video'),btn=box.querySelector('.pl-toggle');
+    if(!vid||!btn)return;
+    function syncBtn(){var p=vid.paused;btn.textContent=p?'▶ Play film':'❚❚ Pause film';btn.setAttribute('aria-pressed',p?'true':'false');}
+    btn.addEventListener('click',function(){if(vid.paused){vid.dataset.userPaused='';vid.play();}else{vid.dataset.userPaused='1';vid.pause();}});
+    vid.addEventListener('pause',syncBtn);vid.addEventListener('play',syncBtn);
+    if(reduced){vid.removeAttribute('autoplay');vid.pause();}
+    syncBtn();
+  });
+  if(reduced){document.querySelectorAll('.pl-card video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+  /* Play muted loop films only while visible (browsers pause off-screen autoplay) */
+  if(!reduced&&'IntersectionObserver' in window){
+    var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.dataset.userPaused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}else{v.pause();}});},{threshold:.2});
+    document.querySelectorAll('.pl-video,.pl-card video').forEach(function(v){vio.observe(v);});
   }
 });
 </script>
